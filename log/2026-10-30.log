@@ -1,0 +1,1 @@
+[20:31:02] [INFO] SELECT id, usuario FROM usuario WHERE usuario = 'g77' AND password = '81dc9bdb52d04dc20036dbd8313ed055' AND verificado = 1

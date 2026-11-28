@@ -1,0 +1,302 @@
+[21:27:18] [INFO] SELECT id, usuario,rol FROM usuario WHERE usuario = 'test' AND password = '81dc9bdb52d04dc20036dbd8313ed055' AND verificado = 1
+[21:36:10] [INFO] SELECT id, usuario,rol FROM usuario WHERE usuario = 'test' AND password = '81dc9bdb52d04dc20036dbd8313ed055' AND verificado = 1
+[21:38:46] [INFO] SELECT id, usuario,rol FROM usuario WHERE usuario = 'test' AND password = '81dc9bdb52d04dc20036dbd8313ed055' AND verificado = 1
+[21:38:57] [INFO] SELECT id, usuario,rol FROM usuario WHERE usuario = 'g77' AND password = '81dc9bdb52d04dc20036dbd8313ed055' AND verificado = 1
+[21:39:13] [INFO] SELECT id, usuario AS nombre, COALESCE(puntaje, 0) AS puntos, foto_perfil AS avatar
+        FROM usuario
+        ORDER BY puntos DESC
+        LIMIT 10
+[21:39:18] [INFO] SELECT * FROM usuario WHERE usuario = 'g77'
+[21:39:18] [INFO] SELECT COUNT(*) AS total FROM partida WHERE usuario_id = 2
+[21:39:21] [INFO] SELECT * FROM usuario WHERE usuario = 'g77'
+[21:39:21] [INFO] SELECT COUNT(*) AS total FROM partida WHERE usuario_id = 2
+[21:39:24] [INFO] SELECT * FROM categoria
+[21:39:26] [INFO] SELECT * FROM categoria
+[21:39:26] [INFO] SELECT p.id ,p.texto, p.opcion_1, p.opcion_2, p.opcion_3, p.opcion_correcta
+         FROM pregunta p
+         JOIN categoria c ON c.id = p.categoria_id
+         WHERE p.estado = 'activa' AND c.nombre = 'Ciencia'
+[21:39:31] [INFO] SELECT * FROM categoria
+[21:39:36] [INFO] SELECT * FROM categoria
+[21:39:36] [INFO] SELECT p.id ,p.texto, p.opcion_1, p.opcion_2, p.opcion_3, p.opcion_correcta
+         FROM pregunta p
+         JOIN categoria c ON c.id = p.categoria_id
+         WHERE p.estado = 'activa' AND c.nombre = 'Historia'
+[21:39:42] [INFO] SELECT * FROM categoria
+[21:39:44] [INFO] SELECT * FROM categoria
+[21:39:44] [INFO] SELECT p.id ,p.texto, p.opcion_1, p.opcion_2, p.opcion_3, p.opcion_correcta
+         FROM pregunta p
+         JOIN categoria c ON c.id = p.categoria_id
+         WHERE p.estado = 'activa' AND c.nombre = 'Arte'
+[21:40:05] [INFO] INSERT INTO partida (usuario_id) VALUES (?)
+[21:40:11] [INFO] SELECT * FROM categoria
+[21:40:13] [INFO] SELECT * FROM categoria
+[21:40:13] [INFO] SELECT p.id ,p.texto, p.opcion_1, p.opcion_2, p.opcion_3, p.opcion_correcta
+         FROM pregunta p
+         JOIN categoria c ON c.id = p.categoria_id
+         WHERE p.estado = 'activa' AND c.nombre = 'Arte'
+[21:40:24] [INFO] INSERT INTO partida (usuario_id) VALUES (?)
+[21:40:28] [INFO] SELECT * FROM categoria
+[21:40:30] [INFO] SELECT * FROM categoria
+[21:40:30] [INFO] SELECT p.id ,p.texto, p.opcion_1, p.opcion_2, p.opcion_3, p.opcion_correcta
+         FROM pregunta p
+         JOIN categoria c ON c.id = p.categoria_id
+         WHERE p.estado = 'activa' AND c.nombre = 'Ciencia'
+[21:40:35] [INFO] SELECT * FROM categoria
+[21:40:39] [INFO] SELECT * FROM categoria
+[21:40:39] [INFO] SELECT p.id ,p.texto, p.opcion_1, p.opcion_2, p.opcion_3, p.opcion_correcta
+         FROM pregunta p
+         JOIN categoria c ON c.id = p.categoria_id
+         WHERE p.estado = 'activa' AND c.nombre = 'Arte'
+[21:40:46] [INFO] INSERT INTO partida (usuario_id) VALUES (?)
+[21:40:50] [INFO] SELECT * FROM categoria
+[21:41:41] [INFO] SELECT * FROM categoria
+[21:41:41] [INFO] SELECT p.id ,p.texto, p.opcion_1, p.opcion_2, p.opcion_3, p.opcion_correcta
+         FROM pregunta p
+         JOIN categoria c ON c.id = p.categoria_id
+         WHERE p.estado = 'activa' AND c.nombre = 'Historia'
+[21:41:46] [INFO] SELECT * FROM categoria
+[21:41:51] [INFO] SELECT * FROM usuario WHERE usuario = 'g77'
+[21:41:51] [INFO] SELECT COUNT(*) AS total FROM partida WHERE usuario_id = 2
+[21:42:19] [INFO] SELECT * FROM usuario WHERE usuario = 'g77'
+[21:42:19] [INFO] SELECT COUNT(*) AS total FROM partida WHERE usuario_id = 2
+[21:42:33] [INFO] SELECT id, usuario,rol FROM usuario WHERE usuario = 'arturo' AND password = '81dc9bdb52d04dc20036dbd8313ed055' AND verificado = 1
+[21:42:47] [INFO] SELECT id, usuario,rol FROM usuario WHERE usuario = 'test' AND password = '81dc9bdb52d04dc20036dbd8313ed055' AND verificado = 1
+[21:42:54] [INFO] SELECT id, usuario,rol FROM usuario WHERE usuario = 'editor' AND password = '81dc9bdb52d04dc20036dbd8313ed055' AND verificado = 1
+[21:57:59] [INFO] SELECT id, usuario,rol FROM usuario WHERE usuario = 'test' AND password = '81dc9bdb52d04dc20036dbd8313ed055' AND verificado = 1
+[21:57:59] [INFO] SELECT COUNT(*) as total FROM usuario WHERE rol = 'jugador'
+[21:57:59] [INFO] SELECT COUNT(*) as total FROM partida
+[21:57:59] [INFO] SELECT COUNT(*) as total FROM pregunta
+[21:57:59] [INFO] SELECT 
+                    CASE 
+                        WHEN (2026 - anio_nacimiento) < 18 THEN 'Menores'
+                        WHEN (2026 - anio_nacimiento) BETWEEN 18 AND 64 THEN 'Medio'
+                        ELSE 'Jubilados'
+                    END AS grupo,
+                    COUNT(*) AS cantidad
+                FROM usuario 
+                WHERE anio_nacimiento IS NOT NULL 
+                GROUP BY grupo
+[21:58:39] [INFO] SELECT id, usuario,rol FROM usuario WHERE usuario = 'edit' AND password = '81dc9bdb52d04dc20036dbd8313ed055' AND verificado = 1
+[21:58:46] [INFO] SELECT id, usuario,rol FROM usuario WHERE usuario = 'editor' AND password = '81dc9bdb52d04dc20036dbd8313ed055' AND verificado = 1
+[21:58:48] [INFO] SELECT id, nombre FROM categoria ORDER BY nombre
+[21:58:48] [INFO] SELECT id, texto, estado FROM pregunta ORDER BY id DESC
+[21:59:02] [INFO] SELECT id, usuario,rol FROM usuario WHERE usuario = 'g77' AND password = '81dc9bdb52d04dc20036dbd8313ed055' AND verificado = 1
+[21:59:10] [INFO] SELECT * FROM usuario WHERE usuario = 'g77'
+[21:59:10] [INFO] SELECT COUNT(*) AS total FROM partida WHERE usuario_id = 2
+[21:59:32] [INFO] SELECT id, usuario AS nombre, COALESCE(puntaje, 0) AS puntos, foto_perfil AS avatar
+        FROM usuario
+        ORDER BY puntos DESC
+        LIMIT 10
+[21:59:37] [INFO] SELECT * FROM categoria
+[21:59:41] [INFO] SELECT * FROM categoria
+[21:59:41] [INFO] SELECT p.id ,p.texto, p.opcion_1, p.opcion_2, p.opcion_3, p.opcion_correcta
+         FROM pregunta p
+         JOIN categoria c ON c.id = p.categoria_id
+         WHERE p.estado = 'activa' AND c.nombre = 'Historia'
+[21:59:49] [INFO] INSERT INTO partida (usuario_id) VALUES (?)
+[21:59:54] [INFO] SELECT * FROM categoria
+[22:00:00] [INFO] SELECT * FROM categoria
+[22:00:00] [INFO] SELECT p.id ,p.texto, p.opcion_1, p.opcion_2, p.opcion_3, p.opcion_correcta
+         FROM pregunta p
+         JOIN categoria c ON c.id = p.categoria_id
+         WHERE p.estado = 'activa' AND c.nombre = 'Cine y TV'
+[22:00:12] [INFO] INSERT INTO partida (usuario_id) VALUES (?)
+[22:00:15] [INFO] SELECT * FROM categoria
+[22:00:41] [INFO] SELECT id, usuario AS nombre, COALESCE(puntaje, 0) AS puntos, foto_perfil AS avatar
+        FROM usuario
+        ORDER BY puntos DESC
+        LIMIT 10
+[22:00:45] [INFO] SELECT * FROM categoria
+[22:00:53] [INFO] SELECT * FROM categoria
+[22:00:53] [INFO] SELECT p.id ,p.texto, p.opcion_1, p.opcion_2, p.opcion_3, p.opcion_correcta
+         FROM pregunta p
+         JOIN categoria c ON c.id = p.categoria_id
+         WHERE p.estado = 'activa' AND c.nombre = 'Deportes'
+[22:01:08] [INFO] UPDATE usuario
+            SET puntaje = COALESCE(puntaje, 0) + ?
+            WHERE usuario = ?
+[22:01:10] [INFO] SELECT * FROM categoria
+[22:01:11] [INFO] SELECT * FROM categoria
+[22:01:11] [INFO] SELECT p.id ,p.texto, p.opcion_1, p.opcion_2, p.opcion_3, p.opcion_correcta
+         FROM pregunta p
+         JOIN categoria c ON c.id = p.categoria_id
+         WHERE p.estado = 'activa' AND c.nombre = 'Deportes'
+[22:01:22] [INFO] UPDATE usuario
+            SET puntaje = COALESCE(puntaje, 0) + ?
+            WHERE usuario = ?
+[22:01:24] [INFO] SELECT * FROM categoria
+[22:01:26] [INFO] SELECT * FROM categoria
+[22:01:26] [INFO] SELECT p.id ,p.texto, p.opcion_1, p.opcion_2, p.opcion_3, p.opcion_correcta
+         FROM pregunta p
+         JOIN categoria c ON c.id = p.categoria_id
+         WHERE p.estado = 'activa' AND c.nombre = 'Ciencia'
+[22:01:50] [INFO] SELECT * FROM categoria
+[22:01:52] [INFO] SELECT * FROM categoria
+[22:01:52] [INFO] SELECT p.id ,p.texto, p.opcion_1, p.opcion_2, p.opcion_3, p.opcion_correcta
+         FROM pregunta p
+         JOIN categoria c ON c.id = p.categoria_id
+         WHERE p.estado = 'activa' AND c.nombre = 'Cine y TV'
+[22:01:59] [INFO] INSERT INTO partida (usuario_id) VALUES (?)
+[22:02:02] [INFO] SELECT * FROM categoria
+[22:02:03] [INFO] SELECT * FROM categoria
+[22:02:03] [INFO] SELECT p.id ,p.texto, p.opcion_1, p.opcion_2, p.opcion_3, p.opcion_correcta
+         FROM pregunta p
+         JOIN categoria c ON c.id = p.categoria_id
+         WHERE p.estado = 'activa' AND c.nombre = 'Deportes'
+[22:02:10] [INFO] INSERT INTO partida (usuario_id) VALUES (?)
+[22:02:11] [INFO] SELECT * FROM categoria
+[22:02:12] [INFO] SELECT * FROM categoria
+[22:02:12] [INFO] SELECT p.id ,p.texto, p.opcion_1, p.opcion_2, p.opcion_3, p.opcion_correcta
+         FROM pregunta p
+         JOIN categoria c ON c.id = p.categoria_id
+         WHERE p.estado = 'activa' AND c.nombre = 'Geografia'
+[22:02:21] [INFO] INSERT INTO partida (usuario_id) VALUES (?)
+[22:02:22] [INFO] SELECT * FROM categoria
+[22:02:23] [INFO] SELECT * FROM categoria
+[22:02:23] [INFO] SELECT p.id ,p.texto, p.opcion_1, p.opcion_2, p.opcion_3, p.opcion_correcta
+         FROM pregunta p
+         JOIN categoria c ON c.id = p.categoria_id
+         WHERE p.estado = 'activa' AND c.nombre = 'Historia'
+[22:02:30] [INFO] INSERT INTO partida (usuario_id) VALUES (?)
+[22:02:31] [INFO] SELECT * FROM categoria
+[22:02:33] [INFO] SELECT * FROM categoria
+[22:02:33] [INFO] SELECT p.id ,p.texto, p.opcion_1, p.opcion_2, p.opcion_3, p.opcion_correcta
+         FROM pregunta p
+         JOIN categoria c ON c.id = p.categoria_id
+         WHERE p.estado = 'activa' AND c.nombre = 'Arte'
+[22:02:42] [INFO] UPDATE usuario
+            SET puntaje = COALESCE(puntaje, 0) + ?
+            WHERE usuario = ?
+[22:02:43] [INFO] SELECT * FROM categoria
+[22:02:44] [INFO] SELECT * FROM categoria
+[22:02:44] [INFO] SELECT p.id ,p.texto, p.opcion_1, p.opcion_2, p.opcion_3, p.opcion_correcta
+         FROM pregunta p
+         JOIN categoria c ON c.id = p.categoria_id
+         WHERE p.estado = 'activa' AND c.nombre = 'Geografia'
+[22:02:54] [INFO] UPDATE usuario
+            SET puntaje = COALESCE(puntaje, 0) + ?
+            WHERE usuario = ?
+[22:02:56] [INFO] SELECT * FROM categoria
+[22:02:56] [INFO] SELECT * FROM categoria
+[22:02:56] [INFO] SELECT p.id ,p.texto, p.opcion_1, p.opcion_2, p.opcion_3, p.opcion_correcta
+         FROM pregunta p
+         JOIN categoria c ON c.id = p.categoria_id
+         WHERE p.estado = 'activa' AND c.nombre = 'Deportes'
+[22:03:13] [INFO] INSERT INTO partida (usuario_id) VALUES (?)
+[22:03:16] [INFO] SELECT * FROM categoria
+[22:17:17] [INFO] SELECT * FROM categoria
+[22:17:20] [INFO] SELECT * FROM categoria
+[22:17:21] [INFO] SELECT * FROM categoria
+[22:17:21] [INFO] SELECT p.id ,p.texto, p.opcion_1, p.opcion_2, p.opcion_3, p.opcion_correcta
+         FROM pregunta p
+         JOIN categoria c ON c.id = p.categoria_id
+         WHERE p.estado = 'activa' AND c.nombre = 'Geografia'
+[22:17:42] [INFO] SELECT id FROM reporte_pregunta
+         WHERE pregunta_id = 17 AND usuario_id = 2 AND estado = 'pendiente'
+[22:17:42] [INFO] INSERT INTO reporte_pregunta (pregunta_id, usuario_id, motivo) VALUES (?, ?, ?)
+[22:17:48] [INFO] UPDATE usuario
+            SET puntaje = COALESCE(puntaje, 0) + ?
+            WHERE usuario = ?
+[22:17:50] [INFO] SELECT * FROM categoria
+[22:17:51] [INFO] SELECT * FROM categoria
+[22:17:51] [INFO] SELECT p.id ,p.texto, p.opcion_1, p.opcion_2, p.opcion_3, p.opcion_correcta
+         FROM pregunta p
+         JOIN categoria c ON c.id = p.categoria_id
+         WHERE p.estado = 'activa' AND c.nombre = 'Ciencia'
+[22:18:27] [INFO] INSERT INTO partida (usuario_id) VALUES (?)
+[22:23:31] [INFO] SELECT * FROM categoria
+[22:23:33] [INFO] SELECT * FROM categoria
+[22:23:33] [INFO] SELECT p.id ,p.texto, p.opcion_1, p.opcion_2, p.opcion_3, p.opcion_correcta
+         FROM pregunta p
+         JOIN categoria c ON c.id = p.categoria_id
+         WHERE p.estado = 'activa' AND c.nombre = 'Arte'
+[22:23:48] [INFO] SELECT COUNT(*) AS total FROM reporte_pregunta
+         WHERE usuario_id = 2 AND fecha > NOW() - INTERVAL 1 DAY
+[22:23:48] [INFO] SELECT id FROM reporte_pregunta
+         WHERE pregunta_id = 9 AND usuario_id = 2 AND estado = 'pendiente'
+[22:23:48] [INFO] INSERT INTO reporte_pregunta (pregunta_id, usuario_id, motivo) VALUES (?, ?, ?)
+[22:23:59] [INFO] INSERT INTO partida (usuario_id) VALUES (?)
+[22:24:01] [INFO] SELECT * FROM categoria
+[22:24:02] [INFO] SELECT * FROM categoria
+[22:24:02] [INFO] SELECT p.id ,p.texto, p.opcion_1, p.opcion_2, p.opcion_3, p.opcion_correcta
+         FROM pregunta p
+         JOIN categoria c ON c.id = p.categoria_id
+         WHERE p.estado = 'activa' AND c.nombre = 'Geografia'
+[22:24:11] [INFO] SELECT COUNT(*) AS total FROM reporte_pregunta
+         WHERE usuario_id = 2 AND fecha > NOW() - INTERVAL 1 DAY
+[22:24:11] [INFO] SELECT id FROM reporte_pregunta
+         WHERE pregunta_id = 16 AND usuario_id = 2 AND estado = 'pendiente'
+[22:24:11] [INFO] INSERT INTO reporte_pregunta (pregunta_id, usuario_id, motivo) VALUES (?, ?, ?)
+[22:24:12] [INFO] INSERT INTO partida (usuario_id) VALUES (?)
+[22:24:14] [INFO] SELECT * FROM categoria
+[22:24:15] [INFO] SELECT * FROM categoria
+[22:24:15] [INFO] SELECT p.id ,p.texto, p.opcion_1, p.opcion_2, p.opcion_3, p.opcion_correcta
+         FROM pregunta p
+         JOIN categoria c ON c.id = p.categoria_id
+         WHERE p.estado = 'activa' AND c.nombre = 'Historia'
+[22:24:27] [INFO] SELECT COUNT(*) AS total FROM reporte_pregunta
+         WHERE usuario_id = 2 AND fecha > NOW() - INTERVAL 1 DAY
+[22:24:27] [INFO] SELECT id FROM reporte_pregunta
+         WHERE pregunta_id = 13 AND usuario_id = 2 AND estado = 'pendiente'
+[22:24:27] [INFO] INSERT INTO reporte_pregunta (pregunta_id, usuario_id, motivo) VALUES (?, ?, ?)
+[22:24:29] [INFO] INSERT INTO partida (usuario_id) VALUES (?)
+[22:24:35] [INFO] SELECT * FROM categoria
+[22:24:36] [INFO] SELECT * FROM categoria
+[22:24:36] [INFO] SELECT p.id ,p.texto, p.opcion_1, p.opcion_2, p.opcion_3, p.opcion_correcta
+         FROM pregunta p
+         JOIN categoria c ON c.id = p.categoria_id
+         WHERE p.estado = 'activa' AND c.nombre = 'Cine y TV'
+[22:24:44] [INFO] SELECT COUNT(*) AS total FROM reporte_pregunta
+         WHERE usuario_id = 2 AND fecha > NOW() - INTERVAL 1 DAY
+[22:24:44] [INFO] SELECT id FROM reporte_pregunta
+         WHERE pregunta_id = 12 AND usuario_id = 2 AND estado = 'pendiente'
+[22:24:44] [INFO] INSERT INTO reporte_pregunta (pregunta_id, usuario_id, motivo) VALUES (?, ?, ?)
+[22:24:44] [INFO] INSERT INTO partida (usuario_id) VALUES (?)
+[22:24:45] [INFO] SELECT * FROM categoria
+[22:24:46] [INFO] SELECT * FROM categoria
+[22:24:46] [INFO] SELECT p.id ,p.texto, p.opcion_1, p.opcion_2, p.opcion_3, p.opcion_correcta
+         FROM pregunta p
+         JOIN categoria c ON c.id = p.categoria_id
+         WHERE p.estado = 'activa' AND c.nombre = 'Cine y TV'
+[22:24:57] [INFO] SELECT COUNT(*) AS total FROM reporte_pregunta
+         WHERE usuario_id = 2 AND fecha > NOW() - INTERVAL 1 DAY
+[22:24:57] [INFO] UPDATE usuario
+            SET puntaje = COALESCE(puntaje, 0) + ?
+            WHERE usuario = ?
+[22:25:00] [INFO] SELECT * FROM categoria
+[22:25:02] [INFO] SELECT * FROM categoria
+[22:25:02] [INFO] SELECT p.id ,p.texto, p.opcion_1, p.opcion_2, p.opcion_3, p.opcion_correcta
+         FROM pregunta p
+         JOIN categoria c ON c.id = p.categoria_id
+         WHERE p.estado = 'activa' AND c.nombre = 'Ciencia'
+[22:25:10] [INFO] SELECT COUNT(*) AS total FROM reporte_pregunta
+         WHERE usuario_id = 2 AND fecha > NOW() - INTERVAL 1 DAY
+[22:42:17] [INFO] INSERT INTO partida (usuario_id) VALUES (?)
+[22:42:17] [INFO] SELECT * FROM categoria
+[22:42:20] [INFO] SELECT * FROM categoria
+[22:42:20] [INFO] SELECT p.id ,p.texto, p.opcion_1, p.opcion_2, p.opcion_3, p.opcion_correcta
+         FROM pregunta p
+         JOIN categoria c ON c.id = p.categoria_id
+         WHERE p.estado = 'activa' AND c.nombre = 'Ciencia'
+[22:42:39] [INFO] SELECT * FROM categoria
+[22:42:41] [INFO] SELECT * FROM categoria
+[22:42:41] [INFO] SELECT p.id ,p.texto, p.opcion_1, p.opcion_2, p.opcion_3, p.opcion_correcta
+         FROM pregunta p
+         JOIN categoria c ON c.id = p.categoria_id
+         WHERE p.estado = 'activa' AND c.nombre = 'Geografia'
+[22:45:35] [INFO] INSERT INTO partida (usuario_id) VALUES (?)
+[22:45:37] [INFO] SELECT * FROM categoria
+[22:45:38] [INFO] SELECT * FROM categoria
+[22:45:38] [INFO] SELECT p.id ,p.texto, p.opcion_1, p.opcion_2, p.opcion_3, p.opcion_correcta
+         FROM pregunta p
+         JOIN categoria c ON c.id = p.categoria_id
+         WHERE p.estado = 'activa' AND c.nombre = 'Historia'
+[22:45:59] [INFO] SELECT COUNT(*) AS total FROM reporte_pregunta
+         WHERE usuario_id = 2 AND fecha > NOW() - INTERVAL 1 DAY
+[22:47:38] [INFO] SELECT * FROM categoria
+[22:47:39] [INFO] SELECT * FROM categoria
+[22:47:39] [INFO] SELECT p.id ,p.texto, p.opcion_1, p.opcion_2, p.opcion_3, p.opcion_correcta
+         FROM pregunta p
+         JOIN categoria c ON c.id = p.categoria_id
+         WHERE p.estado = 'activa' AND c.nombre = 'Ciencia'

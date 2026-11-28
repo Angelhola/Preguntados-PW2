@@ -124,7 +124,10 @@ class EditorController{
     {
         header("Content-Type: application/json");
         if (!$this->esModerador()) { http_response_code(403); echo json_encode(["cantidad" => 0]); exit; }
-        echo json_encode(["cantidad" => count($this->model->getPreguntasReportadas(self::MINIMO_REPORTES))]);
+        echo json_encode([
+            "cantidad"    => count($this->model->getPreguntasReportadas(self::MINIMO_REPORTES)),
+            "sugerencias" => $this->model->contarSugerencias()
+        ]);
         exit;
     }
 
@@ -197,5 +200,29 @@ class EditorController{
 
         $this->model->actualizarPregunta($id, $texto, $op1, $op2, $op3, $correcta, $categoriaId);
         Redirect::to('editor/panel');
+    }
+
+    public function sugerencias()
+    {
+        if (!$this->esModerador()) { Redirect::to('login/show'); return; }
+        $data["usuario"] = $_SESSION['usuario'];
+        $data["sugerencias"] = $this->model->getSugerencias();
+        $data["total"] = count($data["sugerencias"]);
+        $data["hayPendientes"] = $data["total"] > 0;
+        $this->render->renderizaArcade("sugerenciasEditor", $data);
+    }
+
+    public function resolverSugerencia()
+    {
+        header("Content-Type: application/json");
+        if (!$this->esModerador()) { http_response_code(403); echo json_encode(["ok" => false]); exit; }
+
+        $id = (int) Request::post('id', 0);
+        $accion = Request::post('accion', '');
+        if ($id <= 0 || !in_array($accion, ['aprobar', 'desaprobar'], true)) {
+            http_response_code(400); echo json_encode(["ok" => false]); exit;
+        }
+        echo json_encode(["ok" => $this->model->resolverSugerencia($id, $accion === 'aprobar')]);
+        exit;
     }
 }

@@ -17,6 +17,8 @@ use app\controller\AdminController;
 use app\model\AdminModel;
 use app\controller\EditorController;
 use app\model\EditorModel;
+use app\controller\SugerenciaController;
+use app\model\SugerenciaModel;
 
 require_once("helper/Autoloader.php");
 
@@ -125,5 +127,15 @@ class Configuration
         return new EditorModel(
             $this->getDatabase()
         );
+    }
+
+    public function getSugerenciaController()
+    {
+        return new SugerenciaController($this->getSugerenciaModel(), $this->gerRender());
+    }
+
+    private function getSugerenciaModel()
+    {
+        return new SugerenciaModel($this->getDatabase());
     }
 }

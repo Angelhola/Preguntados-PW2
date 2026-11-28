@@ -1,0 +1,731 @@
+[21:31:57] [INFO] SELECT id, usuario,rol FROM usuario WHERE usuario = 'g77' AND password = '81dc9bdb52d04dc20036dbd8313ed055' AND verificado = 1
+[21:32:19] [INFO] SELECT id, usuario,rol FROM usuario WHERE usuario = 'editor' AND password = '81dc9bdb52d04dc20036dbd8313ed055' AND verificado = 1
+[21:32:20] [INFO] SELECT COUNT(*) AS total FROM pregunta
+[21:32:20] [INFO] SELECT id, nombre FROM categoria ORDER BY nombre
+[21:32:20] [INFO] SELECT id, texto, estado FROM pregunta ORDER BY id DESC LIMIT 9 OFFSET 0
+[21:32:20] [INFO] SELECT p.id, p.texto, p.opcion_correcta, c.nombre AS categoria,
+                COUNT(r.id) AS reportes,
+                GROUP_CONCAT(r.motivo SEPARATOR ' | ') AS motivos
+         FROM pregunta p
+         JOIN reporte_pregunta r ON r.pregunta_id = p.id AND r.estado = 'pendiente'
+         LEFT JOIN categoria c ON c.id = p.categoria_id
+         WHERE p.estado = 'activa'
+         GROUP BY p.id, p.texto, p.opcion_correcta, c.nombre
+         HAVING COUNT(r.id) >= 1
+         ORDER BY reportes DESC
+[21:32:20] [INFO] SELECT COUNT(*) AS total
+         FROM pregunta p JOIN usuario u ON u.id = p.creador_id
+         WHERE p.estado = 'pendiente' AND u.rol = 'jugador'
+[21:32:23] [INFO] SELECT p.id, p.texto, p.opcion_1, p.opcion_2, p.opcion_3, p.opcion_correcta,
+                c.nombre AS categoria, u.usuario AS autor
+         FROM pregunta p
+         JOIN usuario u ON u.id = p.creador_id
+         LEFT JOIN categoria c ON c.id = p.categoria_id
+         WHERE p.estado = 'pendiente' AND u.rol = 'jugador'
+         ORDER BY p.id ASC
+[21:32:26] [INFO] SELECT COUNT(*) AS total FROM pregunta
+[21:32:26] [INFO] SELECT id, nombre FROM categoria ORDER BY nombre
+[21:32:26] [INFO] SELECT id, texto, estado FROM pregunta ORDER BY id DESC LIMIT 9 OFFSET 0
+[21:32:27] [INFO] SELECT p.id, p.texto, p.opcion_correcta, c.nombre AS categoria,
+                COUNT(r.id) AS reportes,
+                GROUP_CONCAT(r.motivo SEPARATOR ' | ') AS motivos
+         FROM pregunta p
+         JOIN reporte_pregunta r ON r.pregunta_id = p.id AND r.estado = 'pendiente'
+         LEFT JOIN categoria c ON c.id = p.categoria_id
+         WHERE p.estado = 'activa'
+         GROUP BY p.id, p.texto, p.opcion_correcta, c.nombre
+         HAVING COUNT(r.id) >= 1
+         ORDER BY reportes DESC
+[21:32:28] [INFO] SELECT COUNT(*) AS total
+         FROM pregunta p JOIN usuario u ON u.id = p.creador_id
+         WHERE p.estado = 'pendiente' AND u.rol = 'jugador'
+[21:32:29] [INFO] SELECT COUNT(*) AS total FROM pregunta
+             WHERE creador_id = 4 AND fecha_creacion > NOW() - INTERVAL 1 DAY
+[21:32:29] [INFO] SELECT p.texto, p.estado, c.nombre AS categoria
+             FROM pregunta p
+             LEFT JOIN categoria c ON c.id = p.categoria_id
+             WHERE p.creador_id = 4
+             ORDER BY p.id DESC LIMIT 20
+[21:32:29] [INFO] SELECT id, nombre FROM categoria ORDER BY nombre
+[21:32:42] [INFO] SELECT p.id, p.texto, p.opcion_correcta, c.nombre AS categoria,
+                COUNT(r.id) AS reportes,
+                GROUP_CONCAT(r.motivo SEPARATOR ' | ') AS motivos
+         FROM pregunta p
+         JOIN reporte_pregunta r ON r.pregunta_id = p.id AND r.estado = 'pendiente'
+         LEFT JOIN categoria c ON c.id = p.categoria_id
+         WHERE p.estado = 'activa'
+         GROUP BY p.id, p.texto, p.opcion_correcta, c.nombre
+         HAVING COUNT(r.id) >= 1
+         ORDER BY reportes DESC
+[21:32:42] [INFO] SELECT COUNT(*) AS total
+         FROM pregunta p JOIN usuario u ON u.id = p.creador_id
+         WHERE p.estado = 'pendiente' AND u.rol = 'jugador'
+[21:32:57] [INFO] SELECT p.id, p.texto, p.opcion_correcta, c.nombre AS categoria,
+                COUNT(r.id) AS reportes,
+                GROUP_CONCAT(r.motivo SEPARATOR ' | ') AS motivos
+         FROM pregunta p
+         JOIN reporte_pregunta r ON r.pregunta_id = p.id AND r.estado = 'pendiente'
+         LEFT JOIN categoria c ON c.id = p.categoria_id
+         WHERE p.estado = 'activa'
+         GROUP BY p.id, p.texto, p.opcion_correcta, c.nombre
+         HAVING COUNT(r.id) >= 1
+         ORDER BY reportes DESC
+[21:32:57] [INFO] SELECT COUNT(*) AS total
+         FROM pregunta p JOIN usuario u ON u.id = p.creador_id
+         WHERE p.estado = 'pendiente' AND u.rol = 'jugador'
+[21:33:12] [INFO] SELECT p.id, p.texto, p.opcion_correcta, c.nombre AS categoria,
+                COUNT(r.id) AS reportes,
+                GROUP_CONCAT(r.motivo SEPARATOR ' | ') AS motivos
+         FROM pregunta p
+         JOIN reporte_pregunta r ON r.pregunta_id = p.id AND r.estado = 'pendiente'
+         LEFT JOIN categoria c ON c.id = p.categoria_id
+         WHERE p.estado = 'activa'
+         GROUP BY p.id, p.texto, p.opcion_correcta, c.nombre
+         HAVING COUNT(r.id) >= 1
+         ORDER BY reportes DESC
+[21:33:12] [INFO] SELECT COUNT(*) AS total
+         FROM pregunta p JOIN usuario u ON u.id = p.creador_id
+         WHERE p.estado = 'pendiente' AND u.rol = 'jugador'
+[21:33:19] [INFO] SELECT COUNT(*) AS total FROM pregunta
+             WHERE creador_id = 4 AND fecha_creacion > NOW() - INTERVAL 1 DAY
+[21:33:19] [INFO] SELECT id FROM categoria WHERE id = 6
+[21:33:19] [INFO] INSERT INTO pregunta (texto, opcion_1, opcion_2, opcion_3, opcion_correcta, estado, creador_id, categoria_id)
+             SELECT ?, ?, ?, ?, ?, 'pendiente', ?, ?
+             FROM DUAL
+             WHERE NOT EXISTS (SELECT 1 FROM pregunta WHERE LOWER(texto) = LOWER(?))
+[21:33:19] [INFO] SELECT COUNT(*) AS total FROM pregunta
+             WHERE creador_id = 4 AND fecha_creacion > NOW() - INTERVAL 1 DAY
+[21:33:19] [INFO] SELECT p.texto, p.estado, c.nombre AS categoria
+             FROM pregunta p
+             LEFT JOIN categoria c ON c.id = p.categoria_id
+             WHERE p.creador_id = 4
+             ORDER BY p.id DESC LIMIT 20
+[21:33:19] [INFO] SELECT id, nombre FROM categoria ORDER BY nombre
+[21:33:27] [INFO] SELECT p.id, p.texto, p.opcion_correcta, c.nombre AS categoria,
+                COUNT(r.id) AS reportes,
+                GROUP_CONCAT(r.motivo SEPARATOR ' | ') AS motivos
+         FROM pregunta p
+         JOIN reporte_pregunta r ON r.pregunta_id = p.id AND r.estado = 'pendiente'
+         LEFT JOIN categoria c ON c.id = p.categoria_id
+         WHERE p.estado = 'activa'
+         GROUP BY p.id, p.texto, p.opcion_correcta, c.nombre
+         HAVING COUNT(r.id) >= 1
+         ORDER BY reportes DESC
+[21:33:27] [INFO] SELECT COUNT(*) AS total
+         FROM pregunta p JOIN usuario u ON u.id = p.creador_id
+         WHERE p.estado = 'pendiente' AND u.rol = 'jugador'
+[21:33:31] [INFO] SELECT COUNT(*) AS total FROM pregunta
+             WHERE creador_id = 4 AND fecha_creacion > NOW() - INTERVAL 1 DAY
+[21:33:31] [INFO] SELECT p.texto, p.estado, c.nombre AS categoria
+             FROM pregunta p
+             LEFT JOIN categoria c ON c.id = p.categoria_id
+             WHERE p.creador_id = 4
+             ORDER BY p.id DESC LIMIT 20
+[21:33:31] [INFO] SELECT id, nombre FROM categoria ORDER BY nombre
+[21:33:34] [INFO] SELECT COUNT(*) AS total FROM pregunta
+[21:33:34] [INFO] SELECT id, nombre FROM categoria ORDER BY nombre
+[21:33:34] [INFO] SELECT id, texto, estado FROM pregunta ORDER BY id DESC LIMIT 9 OFFSET 0
+[21:33:35] [INFO] SELECT p.id, p.texto, p.opcion_correcta, c.nombre AS categoria,
+                COUNT(r.id) AS reportes,
+                GROUP_CONCAT(r.motivo SEPARATOR ' | ') AS motivos
+         FROM pregunta p
+         JOIN reporte_pregunta r ON r.pregunta_id = p.id AND r.estado = 'pendiente'
+         LEFT JOIN categoria c ON c.id = p.categoria_id
+         WHERE p.estado = 'activa'
+         GROUP BY p.id, p.texto, p.opcion_correcta, c.nombre
+         HAVING COUNT(r.id) >= 1
+         ORDER BY reportes DESC
+[21:33:35] [INFO] SELECT COUNT(*) AS total
+         FROM pregunta p JOIN usuario u ON u.id = p.creador_id
+         WHERE p.estado = 'pendiente' AND u.rol = 'jugador'
+[21:33:36] [INFO] SELECT p.id, p.texto, p.opcion_1, p.opcion_2, p.opcion_3, p.opcion_correcta,
+                c.nombre AS categoria, u.usuario AS autor
+         FROM pregunta p
+         JOIN usuario u ON u.id = p.creador_id
+         LEFT JOIN categoria c ON c.id = p.categoria_id
+         WHERE p.estado = 'pendiente' AND u.rol = 'jugador'
+         ORDER BY p.id ASC
+[21:33:40] [INFO] SELECT p.id, p.texto, p.opcion_1, p.opcion_2, p.opcion_3, p.opcion_correcta,
+                c.nombre AS categoria, u.usuario AS autor
+         FROM pregunta p
+         JOIN usuario u ON u.id = p.creador_id
+         LEFT JOIN categoria c ON c.id = p.categoria_id
+         WHERE p.estado = 'pendiente' AND u.rol = 'jugador'
+         ORDER BY p.id ASC
+[21:33:49] [INFO] SELECT p.id, p.texto, p.opcion_1, p.opcion_2, p.opcion_3, p.opcion_correcta,
+                c.nombre AS categoria, u.usuario AS autor
+         FROM pregunta p
+         JOIN usuario u ON u.id = p.creador_id
+         LEFT JOIN categoria c ON c.id = p.categoria_id
+         WHERE p.estado = 'pendiente' AND u.rol = 'jugador'
+         ORDER BY p.id ASC
+[21:34:05] [INFO] SELECT p.id, p.texto, p.opcion_correcta, c.nombre AS categoria,
+                COUNT(r.id) AS reportes,
+                GROUP_CONCAT(r.motivo SEPARATOR ' | ') AS motivos
+         FROM pregunta p
+         JOIN reporte_pregunta r ON r.pregunta_id = p.id AND r.estado = 'pendiente'
+         LEFT JOIN categoria c ON c.id = p.categoria_id
+         WHERE p.estado = 'activa'
+         GROUP BY p.id, p.texto, p.opcion_correcta, c.nombre
+         HAVING COUNT(r.id) >= 1
+         ORDER BY reportes DESC
+[21:34:05] [INFO] SELECT COUNT(*) AS total
+         FROM pregunta p JOIN usuario u ON u.id = p.creador_id
+         WHERE p.estado = 'pendiente' AND u.rol = 'jugador'
+[21:34:20] [INFO] SELECT p.id, p.texto, p.opcion_correcta, c.nombre AS categoria,
+                COUNT(r.id) AS reportes,
+                GROUP_CONCAT(r.motivo SEPARATOR ' | ') AS motivos
+         FROM pregunta p
+         JOIN reporte_pregunta r ON r.pregunta_id = p.id AND r.estado = 'pendiente'
+         LEFT JOIN categoria c ON c.id = p.categoria_id
+         WHERE p.estado = 'activa'
+         GROUP BY p.id, p.texto, p.opcion_correcta, c.nombre
+         HAVING COUNT(r.id) >= 1
+         ORDER BY reportes DESC
+[21:34:20] [INFO] SELECT COUNT(*) AS total
+         FROM pregunta p JOIN usuario u ON u.id = p.creador_id
+         WHERE p.estado = 'pendiente' AND u.rol = 'jugador'
+[21:34:22] [INFO] SELECT p.id, p.texto, p.opcion_1, p.opcion_2, p.opcion_3, p.opcion_correcta,
+                c.nombre AS categoria, u.usuario AS autor
+         FROM pregunta p
+         JOIN usuario u ON u.id = p.creador_id
+         LEFT JOIN categoria c ON c.id = p.categoria_id
+         WHERE p.estado = 'pendiente' AND u.rol = 'jugador'
+         ORDER BY p.id ASC
+[21:34:24] [INFO] SELECT COUNT(*) AS total FROM pregunta
+             WHERE creador_id = 4 AND fecha_creacion > NOW() - INTERVAL 1 DAY
+[21:34:24] [INFO] SELECT p.texto, p.estado, c.nombre AS categoria
+             FROM pregunta p
+             LEFT JOIN categoria c ON c.id = p.categoria_id
+             WHERE p.creador_id = 4
+             ORDER BY p.id DESC LIMIT 20
+[21:34:24] [INFO] SELECT id, nombre FROM categoria ORDER BY nombre
+[21:34:25] [INFO] SELECT COUNT(*) AS total FROM pregunta
+             WHERE creador_id = 4 AND fecha_creacion > NOW() - INTERVAL 1 DAY
+[21:34:25] [INFO] SELECT p.texto, p.estado, c.nombre AS categoria
+             FROM pregunta p
+             LEFT JOIN categoria c ON c.id = p.categoria_id
+             WHERE p.creador_id = 4
+             ORDER BY p.id DESC LIMIT 20
+[21:34:25] [INFO] SELECT id, nombre FROM categoria ORDER BY nombre
+[21:34:37] [INFO] SELECT id, usuario,rol FROM usuario WHERE usuario = 'g77' AND password = '81dc9bdb52d04dc20036dbd8313ed055' AND verificado = 1
+[21:34:43] [INFO] SELECT COUNT(*) AS total FROM pregunta
+             WHERE creador_id = 2 AND fecha_creacion > NOW() - INTERVAL 1 DAY
+[21:34:43] [INFO] SELECT p.texto, p.estado, c.nombre AS categoria
+             FROM pregunta p
+             LEFT JOIN categoria c ON c.id = p.categoria_id
+             WHERE p.creador_id = 2
+             ORDER BY p.id DESC LIMIT 20
+[21:34:43] [INFO] SELECT id, nombre FROM categoria ORDER BY nombre
+[21:35:24] [INFO] SELECT id, usuario,rol FROM usuario WHERE usuario = 'g77' AND password = '81dc9bdb52d04dc20036dbd8313ed055' AND verificado = 1
+[21:35:31] [INFO] SELECT id, usuario,rol FROM usuario WHERE usuario = 'editor' AND password = '81dc9bdb52d04dc20036dbd8313ed055' AND verificado = 1
+[21:35:31] [INFO] SELECT COUNT(*) AS total FROM pregunta
+[21:35:31] [INFO] SELECT id, nombre FROM categoria ORDER BY nombre
+[21:35:31] [INFO] SELECT id, texto, estado FROM pregunta ORDER BY id DESC LIMIT 9 OFFSET 0
+[21:35:31] [INFO] SELECT p.id, p.texto, p.opcion_correcta, c.nombre AS categoria,
+                COUNT(r.id) AS reportes,
+                GROUP_CONCAT(r.motivo SEPARATOR ' | ') AS motivos
+         FROM pregunta p
+         JOIN reporte_pregunta r ON r.pregunta_id = p.id AND r.estado = 'pendiente'
+         LEFT JOIN categoria c ON c.id = p.categoria_id
+         WHERE p.estado = 'activa'
+         GROUP BY p.id, p.texto, p.opcion_correcta, c.nombre
+         HAVING COUNT(r.id) >= 1
+         ORDER BY reportes DESC
+[21:35:31] [INFO] SELECT COUNT(*) AS total
+         FROM pregunta p JOIN usuario u ON u.id = p.creador_id
+         WHERE p.estado = 'pendiente' AND u.rol = 'jugador'
+[21:35:35] [INFO] SELECT COUNT(*) AS total FROM pregunta
+             WHERE creador_id = 2 AND fecha_creacion > NOW() - INTERVAL 1 DAY
+[21:35:35] [INFO] SELECT p.texto, p.estado, c.nombre AS categoria
+             FROM pregunta p
+             LEFT JOIN categoria c ON c.id = p.categoria_id
+             WHERE p.creador_id = 2
+             ORDER BY p.id DESC LIMIT 20
+[21:35:35] [INFO] SELECT id, nombre FROM categoria ORDER BY nombre
+[21:35:46] [INFO] SELECT p.id, p.texto, p.opcion_correcta, c.nombre AS categoria,
+                COUNT(r.id) AS reportes,
+                GROUP_CONCAT(r.motivo SEPARATOR ' | ') AS motivos
+         FROM pregunta p
+         JOIN reporte_pregunta r ON r.pregunta_id = p.id AND r.estado = 'pendiente'
+         LEFT JOIN categoria c ON c.id = p.categoria_id
+         WHERE p.estado = 'activa'
+         GROUP BY p.id, p.texto, p.opcion_correcta, c.nombre
+         HAVING COUNT(r.id) >= 1
+         ORDER BY reportes DESC
+[21:35:46] [INFO] SELECT COUNT(*) AS total
+         FROM pregunta p JOIN usuario u ON u.id = p.creador_id
+         WHERE p.estado = 'pendiente' AND u.rol = 'jugador'
+[21:36:00] [INFO] SELECT COUNT(*) AS total FROM pregunta
+             WHERE creador_id = 2 AND fecha_creacion > NOW() - INTERVAL 1 DAY
+[21:36:00] [INFO] SELECT id FROM categoria WHERE id = 6
+[21:36:00] [INFO] INSERT INTO pregunta (texto, opcion_1, opcion_2, opcion_3, opcion_correcta, estado, creador_id, categoria_id)
+             SELECT ?, ?, ?, ?, ?, 'pendiente', ?, ?
+             FROM DUAL
+             WHERE NOT EXISTS (SELECT 1 FROM pregunta WHERE LOWER(texto) = LOWER(?))
+[21:36:00] [INFO] SELECT COUNT(*) AS total FROM pregunta
+             WHERE creador_id = 2 AND fecha_creacion > NOW() - INTERVAL 1 DAY
+[21:36:00] [INFO] SELECT p.texto, p.estado, c.nombre AS categoria
+             FROM pregunta p
+             LEFT JOIN categoria c ON c.id = p.categoria_id
+             WHERE p.creador_id = 2
+             ORDER BY p.id DESC LIMIT 20
+[21:36:00] [INFO] SELECT id, nombre FROM categoria ORDER BY nombre
+[21:36:01] [INFO] SELECT p.id, p.texto, p.opcion_correcta, c.nombre AS categoria,
+                COUNT(r.id) AS reportes,
+                GROUP_CONCAT(r.motivo SEPARATOR ' | ') AS motivos
+         FROM pregunta p
+         JOIN reporte_pregunta r ON r.pregunta_id = p.id AND r.estado = 'pendiente'
+         LEFT JOIN categoria c ON c.id = p.categoria_id
+         WHERE p.estado = 'activa'
+         GROUP BY p.id, p.texto, p.opcion_correcta, c.nombre
+         HAVING COUNT(r.id) >= 1
+         ORDER BY reportes DESC
+[21:36:01] [INFO] SELECT COUNT(*) AS total
+         FROM pregunta p JOIN usuario u ON u.id = p.creador_id
+         WHERE p.estado = 'pendiente' AND u.rol = 'jugador'
+[21:36:16] [INFO] SELECT p.id, p.texto, p.opcion_correcta, c.nombre AS categoria,
+                COUNT(r.id) AS reportes,
+                GROUP_CONCAT(r.motivo SEPARATOR ' | ') AS motivos
+         FROM pregunta p
+         JOIN reporte_pregunta r ON r.pregunta_id = p.id AND r.estado = 'pendiente'
+         LEFT JOIN categoria c ON c.id = p.categoria_id
+         WHERE p.estado = 'activa'
+         GROUP BY p.id, p.texto, p.opcion_correcta, c.nombre
+         HAVING COUNT(r.id) >= 1
+         ORDER BY reportes DESC
+[21:36:16] [INFO] SELECT COUNT(*) AS total
+         FROM pregunta p JOIN usuario u ON u.id = p.creador_id
+         WHERE p.estado = 'pendiente' AND u.rol = 'jugador'
+[21:36:31] [INFO] SELECT p.id, p.texto, p.opcion_correcta, c.nombre AS categoria,
+                COUNT(r.id) AS reportes,
+                GROUP_CONCAT(r.motivo SEPARATOR ' | ') AS motivos
+         FROM pregunta p
+         JOIN reporte_pregunta r ON r.pregunta_id = p.id AND r.estado = 'pendiente'
+         LEFT JOIN categoria c ON c.id = p.categoria_id
+         WHERE p.estado = 'activa'
+         GROUP BY p.id, p.texto, p.opcion_correcta, c.nombre
+         HAVING COUNT(r.id) >= 1
+         ORDER BY reportes DESC
+[21:36:31] [INFO] SELECT COUNT(*) AS total
+         FROM pregunta p JOIN usuario u ON u.id = p.creador_id
+         WHERE p.estado = 'pendiente' AND u.rol = 'jugador'
+[21:36:46] [INFO] SELECT p.id, p.texto, p.opcion_correcta, c.nombre AS categoria,
+                COUNT(r.id) AS reportes,
+                GROUP_CONCAT(r.motivo SEPARATOR ' | ') AS motivos
+         FROM pregunta p
+         JOIN reporte_pregunta r ON r.pregunta_id = p.id AND r.estado = 'pendiente'
+         LEFT JOIN categoria c ON c.id = p.categoria_id
+         WHERE p.estado = 'activa'
+         GROUP BY p.id, p.texto, p.opcion_correcta, c.nombre
+         HAVING COUNT(r.id) >= 1
+         ORDER BY reportes DESC
+[21:36:46] [INFO] SELECT COUNT(*) AS total
+         FROM pregunta p JOIN usuario u ON u.id = p.creador_id
+         WHERE p.estado = 'pendiente' AND u.rol = 'jugador'
+[21:37:01] [INFO] SELECT p.id, p.texto, p.opcion_correcta, c.nombre AS categoria,
+                COUNT(r.id) AS reportes,
+                GROUP_CONCAT(r.motivo SEPARATOR ' | ') AS motivos
+         FROM pregunta p
+         JOIN reporte_pregunta r ON r.pregunta_id = p.id AND r.estado = 'pendiente'
+         LEFT JOIN categoria c ON c.id = p.categoria_id
+         WHERE p.estado = 'activa'
+         GROUP BY p.id, p.texto, p.opcion_correcta, c.nombre
+         HAVING COUNT(r.id) >= 1
+         ORDER BY reportes DESC
+[21:37:01] [INFO] SELECT COUNT(*) AS total
+         FROM pregunta p JOIN usuario u ON u.id = p.creador_id
+         WHERE p.estado = 'pendiente' AND u.rol = 'jugador'
+[21:37:16] [INFO] SELECT p.id, p.texto, p.opcion_correcta, c.nombre AS categoria,
+                COUNT(r.id) AS reportes,
+                GROUP_CONCAT(r.motivo SEPARATOR ' | ') AS motivos
+         FROM pregunta p
+         JOIN reporte_pregunta r ON r.pregunta_id = p.id AND r.estado = 'pendiente'
+         LEFT JOIN categoria c ON c.id = p.categoria_id
+         WHERE p.estado = 'activa'
+         GROUP BY p.id, p.texto, p.opcion_correcta, c.nombre
+         HAVING COUNT(r.id) >= 1
+         ORDER BY reportes DESC
+[21:37:16] [INFO] SELECT COUNT(*) AS total
+         FROM pregunta p JOIN usuario u ON u.id = p.creador_id
+         WHERE p.estado = 'pendiente' AND u.rol = 'jugador'
+[21:37:31] [INFO] SELECT p.id, p.texto, p.opcion_correcta, c.nombre AS categoria,
+                COUNT(r.id) AS reportes,
+                GROUP_CONCAT(r.motivo SEPARATOR ' | ') AS motivos
+         FROM pregunta p
+         JOIN reporte_pregunta r ON r.pregunta_id = p.id AND r.estado = 'pendiente'
+         LEFT JOIN categoria c ON c.id = p.categoria_id
+         WHERE p.estado = 'activa'
+         GROUP BY p.id, p.texto, p.opcion_correcta, c.nombre
+         HAVING COUNT(r.id) >= 1
+         ORDER BY reportes DESC
+[21:37:31] [INFO] SELECT COUNT(*) AS total
+         FROM pregunta p JOIN usuario u ON u.id = p.creador_id
+         WHERE p.estado = 'pendiente' AND u.rol = 'jugador'
+[21:37:38] [INFO] SELECT COUNT(*) AS total FROM pregunta
+             WHERE creador_id = 2 AND fecha_creacion > NOW() - INTERVAL 1 DAY
+[21:37:38] [INFO] SELECT id FROM categoria WHERE id = 3
+[21:37:38] [INFO] INSERT INTO pregunta (texto, opcion_1, opcion_2, opcion_3, opcion_correcta, estado, creador_id, categoria_id)
+             SELECT ?, ?, ?, ?, ?, 'pendiente', ?, ?
+             FROM DUAL
+             WHERE NOT EXISTS (SELECT 1 FROM pregunta WHERE LOWER(texto) = LOWER(?))
+[21:37:38] [INFO] SELECT COUNT(*) AS total FROM pregunta
+             WHERE creador_id = 2 AND fecha_creacion > NOW() - INTERVAL 1 DAY
+[21:37:38] [INFO] SELECT p.texto, p.estado, c.nombre AS categoria
+             FROM pregunta p
+             LEFT JOIN categoria c ON c.id = p.categoria_id
+             WHERE p.creador_id = 2
+             ORDER BY p.id DESC LIMIT 20
+[21:37:38] [INFO] SELECT id, nombre FROM categoria ORDER BY nombre
+[21:37:46] [INFO] SELECT p.id, p.texto, p.opcion_correcta, c.nombre AS categoria,
+                COUNT(r.id) AS reportes,
+                GROUP_CONCAT(r.motivo SEPARATOR ' | ') AS motivos
+         FROM pregunta p
+         JOIN reporte_pregunta r ON r.pregunta_id = p.id AND r.estado = 'pendiente'
+         LEFT JOIN categoria c ON c.id = p.categoria_id
+         WHERE p.estado = 'activa'
+         GROUP BY p.id, p.texto, p.opcion_correcta, c.nombre
+         HAVING COUNT(r.id) >= 1
+         ORDER BY reportes DESC
+[21:37:46] [INFO] SELECT COUNT(*) AS total
+         FROM pregunta p JOIN usuario u ON u.id = p.creador_id
+         WHERE p.estado = 'pendiente' AND u.rol = 'jugador'
+[21:37:47] [INFO] SELECT COUNT(*) AS total FROM pregunta
+[21:37:47] [INFO] SELECT id, nombre FROM categoria ORDER BY nombre
+[21:37:47] [INFO] SELECT id, texto, estado FROM pregunta ORDER BY id DESC LIMIT 9 OFFSET 0
+[21:37:47] [INFO] SELECT p.id, p.texto, p.opcion_correcta, c.nombre AS categoria,
+                COUNT(r.id) AS reportes,
+                GROUP_CONCAT(r.motivo SEPARATOR ' | ') AS motivos
+         FROM pregunta p
+         JOIN reporte_pregunta r ON r.pregunta_id = p.id AND r.estado = 'pendiente'
+         LEFT JOIN categoria c ON c.id = p.categoria_id
+         WHERE p.estado = 'activa'
+         GROUP BY p.id, p.texto, p.opcion_correcta, c.nombre
+         HAVING COUNT(r.id) >= 1
+         ORDER BY reportes DESC
+[21:37:47] [INFO] SELECT COUNT(*) AS total
+         FROM pregunta p JOIN usuario u ON u.id = p.creador_id
+         WHERE p.estado = 'pendiente' AND u.rol = 'jugador'
+[21:37:49] [INFO] SELECT p.id, p.texto, p.opcion_1, p.opcion_2, p.opcion_3, p.opcion_correcta,
+                c.nombre AS categoria, u.usuario AS autor
+         FROM pregunta p
+         JOIN usuario u ON u.id = p.creador_id
+         LEFT JOIN categoria c ON c.id = p.categoria_id
+         WHERE p.estado = 'pendiente' AND u.rol = 'jugador'
+         ORDER BY p.id ASC
+[21:37:57] [INFO] SELECT p.id, p.texto, p.opcion_1, p.opcion_2, p.opcion_3, p.opcion_correcta, p.estado,
+        p.fecha_creacion, p.categoria_id, c.nombre AS categoria, u.usuario AS creador
+         FROM pregunta p
+         LEFT JOIN categoria c ON c.id = p.categoria_id
+         LEFT JOIN usuario u ON u.id = p.creador_id
+         WHERE p.id = 23
+[21:37:57] [INFO] SELECT id, nombre FROM categoria ORDER BY nombre
+[21:38:04] [INFO] UPDATE pregunta SET estado = ? WHERE id = ? AND estado = 'pendiente'
+[21:38:04] [INFO] SELECT p.id, p.texto, p.opcion_correcta, c.nombre AS categoria,
+                COUNT(r.id) AS reportes,
+                GROUP_CONCAT(r.motivo SEPARATOR ' | ') AS motivos
+         FROM pregunta p
+         JOIN reporte_pregunta r ON r.pregunta_id = p.id AND r.estado = 'pendiente'
+         LEFT JOIN categoria c ON c.id = p.categoria_id
+         WHERE p.estado = 'activa'
+         GROUP BY p.id, p.texto, p.opcion_correcta, c.nombre
+         HAVING COUNT(r.id) >= 1
+         ORDER BY reportes DESC
+[21:38:04] [INFO] SELECT COUNT(*) AS total
+         FROM pregunta p JOIN usuario u ON u.id = p.creador_id
+         WHERE p.estado = 'pendiente' AND u.rol = 'jugador'
+[21:38:04] [INFO] SELECT p.id, p.texto, p.opcion_1, p.opcion_2, p.opcion_3, p.opcion_correcta,
+                c.nombre AS categoria, u.usuario AS autor
+         FROM pregunta p
+         JOIN usuario u ON u.id = p.creador_id
+         LEFT JOIN categoria c ON c.id = p.categoria_id
+         WHERE p.estado = 'pendiente' AND u.rol = 'jugador'
+         ORDER BY p.id ASC
+[21:38:07] [INFO] SELECT COUNT(*) AS total FROM pregunta
+[21:38:07] [INFO] SELECT id, nombre FROM categoria ORDER BY nombre
+[21:38:07] [INFO] SELECT id, texto, estado FROM pregunta ORDER BY id DESC LIMIT 9 OFFSET 0
+[21:38:08] [INFO] SELECT p.id, p.texto, p.opcion_correcta, c.nombre AS categoria,
+                COUNT(r.id) AS reportes,
+                GROUP_CONCAT(r.motivo SEPARATOR ' | ') AS motivos
+         FROM pregunta p
+         JOIN reporte_pregunta r ON r.pregunta_id = p.id AND r.estado = 'pendiente'
+         LEFT JOIN categoria c ON c.id = p.categoria_id
+         WHERE p.estado = 'activa'
+         GROUP BY p.id, p.texto, p.opcion_correcta, c.nombre
+         HAVING COUNT(r.id) >= 1
+         ORDER BY reportes DESC
+[21:38:08] [INFO] SELECT COUNT(*) AS total
+         FROM pregunta p JOIN usuario u ON u.id = p.creador_id
+         WHERE p.estado = 'pendiente' AND u.rol = 'jugador'
+[21:38:12] [INFO] SELECT COUNT(*) AS total FROM pregunta
+             WHERE creador_id = 2 AND fecha_creacion > NOW() - INTERVAL 1 DAY
+[21:38:12] [INFO] SELECT p.texto, p.estado, c.nombre AS categoria
+             FROM pregunta p
+             LEFT JOIN categoria c ON c.id = p.categoria_id
+             WHERE p.creador_id = 2
+             ORDER BY p.id DESC LIMIT 20
+[21:38:12] [INFO] SELECT id, nombre FROM categoria ORDER BY nombre
+[21:38:23] [INFO] SELECT p.id, p.texto, p.opcion_correcta, c.nombre AS categoria,
+                COUNT(r.id) AS reportes,
+                GROUP_CONCAT(r.motivo SEPARATOR ' | ') AS motivos
+         FROM pregunta p
+         JOIN reporte_pregunta r ON r.pregunta_id = p.id AND r.estado = 'pendiente'
+         LEFT JOIN categoria c ON c.id = p.categoria_id
+         WHERE p.estado = 'activa'
+         GROUP BY p.id, p.texto, p.opcion_correcta, c.nombre
+         HAVING COUNT(r.id) >= 1
+         ORDER BY reportes DESC
+[21:38:23] [INFO] SELECT COUNT(*) AS total
+         FROM pregunta p JOIN usuario u ON u.id = p.creador_id
+         WHERE p.estado = 'pendiente' AND u.rol = 'jugador'
+[21:38:38] [INFO] SELECT p.id, p.texto, p.opcion_correcta, c.nombre AS categoria,
+                COUNT(r.id) AS reportes,
+                GROUP_CONCAT(r.motivo SEPARATOR ' | ') AS motivos
+         FROM pregunta p
+         JOIN reporte_pregunta r ON r.pregunta_id = p.id AND r.estado = 'pendiente'
+         LEFT JOIN categoria c ON c.id = p.categoria_id
+         WHERE p.estado = 'activa'
+         GROUP BY p.id, p.texto, p.opcion_correcta, c.nombre
+         HAVING COUNT(r.id) >= 1
+         ORDER BY reportes DESC
+[21:38:38] [INFO] SELECT COUNT(*) AS total
+         FROM pregunta p JOIN usuario u ON u.id = p.creador_id
+         WHERE p.estado = 'pendiente' AND u.rol = 'jugador'
+[21:38:53] [INFO] SELECT p.id, p.texto, p.opcion_correcta, c.nombre AS categoria,
+                COUNT(r.id) AS reportes,
+                GROUP_CONCAT(r.motivo SEPARATOR ' | ') AS motivos
+         FROM pregunta p
+         JOIN reporte_pregunta r ON r.pregunta_id = p.id AND r.estado = 'pendiente'
+         LEFT JOIN categoria c ON c.id = p.categoria_id
+         WHERE p.estado = 'activa'
+         GROUP BY p.id, p.texto, p.opcion_correcta, c.nombre
+         HAVING COUNT(r.id) >= 1
+         ORDER BY reportes DESC
+[21:38:53] [INFO] SELECT COUNT(*) AS total
+         FROM pregunta p JOIN usuario u ON u.id = p.creador_id
+         WHERE p.estado = 'pendiente' AND u.rol = 'jugador'
+[21:39:08] [INFO] SELECT p.id, p.texto, p.opcion_correcta, c.nombre AS categoria,
+                COUNT(r.id) AS reportes,
+                GROUP_CONCAT(r.motivo SEPARATOR ' | ') AS motivos
+         FROM pregunta p
+         JOIN reporte_pregunta r ON r.pregunta_id = p.id AND r.estado = 'pendiente'
+         LEFT JOIN categoria c ON c.id = p.categoria_id
+         WHERE p.estado = 'activa'
+         GROUP BY p.id, p.texto, p.opcion_correcta, c.nombre
+         HAVING COUNT(r.id) >= 1
+         ORDER BY reportes DESC
+[21:39:08] [INFO] SELECT COUNT(*) AS total
+         FROM pregunta p JOIN usuario u ON u.id = p.creador_id
+         WHERE p.estado = 'pendiente' AND u.rol = 'jugador'
+[21:39:23] [INFO] SELECT p.id, p.texto, p.opcion_correcta, c.nombre AS categoria,
+                COUNT(r.id) AS reportes,
+                GROUP_CONCAT(r.motivo SEPARATOR ' | ') AS motivos
+         FROM pregunta p
+         JOIN reporte_pregunta r ON r.pregunta_id = p.id AND r.estado = 'pendiente'
+         LEFT JOIN categoria c ON c.id = p.categoria_id
+         WHERE p.estado = 'activa'
+         GROUP BY p.id, p.texto, p.opcion_correcta, c.nombre
+         HAVING COUNT(r.id) >= 1
+         ORDER BY reportes DESC
+[21:39:23] [INFO] SELECT COUNT(*) AS total
+         FROM pregunta p JOIN usuario u ON u.id = p.creador_id
+         WHERE p.estado = 'pendiente' AND u.rol = 'jugador'
+[21:39:38] [INFO] SELECT p.id, p.texto, p.opcion_correcta, c.nombre AS categoria,
+                COUNT(r.id) AS reportes,
+                GROUP_CONCAT(r.motivo SEPARATOR ' | ') AS motivos
+         FROM pregunta p
+         JOIN reporte_pregunta r ON r.pregunta_id = p.id AND r.estado = 'pendiente'
+         LEFT JOIN categoria c ON c.id = p.categoria_id
+         WHERE p.estado = 'activa'
+         GROUP BY p.id, p.texto, p.opcion_correcta, c.nombre
+         HAVING COUNT(r.id) >= 1
+         ORDER BY reportes DESC
+[21:39:38] [INFO] SELECT COUNT(*) AS total
+         FROM pregunta p JOIN usuario u ON u.id = p.creador_id
+         WHERE p.estado = 'pendiente' AND u.rol = 'jugador'
+[21:39:41] [INFO] SELECT id, nombre, color FROM categoria
+[21:39:43] [INFO] INSERT INTO partida (usuario_id, puntaje_obtenido) VALUES (?, 0)
+[21:39:43] [INFO] SELECT LAST_INSERT_ID() AS id
+[21:39:43] [INFO] SELECT id, nombre, color FROM categoria
+[21:39:43] [INFO] SELECT p.id, p.texto, p.opcion_1, p.opcion_2, p.opcion_3, p.opcion_correcta
+             FROM pregunta p
+             JOIN categoria c ON c.id = p.categoria_id
+             WHERE p.estado = 'activa' AND c.nombre = 'Deportes'
+               AND NOT EXISTS (
+                    SELECT 1 FROM pregunta_respondida pr
+                    WHERE pr.pregunta_id = p.id AND pr.usuario_id = 2
+                )
+[21:39:46] [INFO] SELECT id, nombre, color FROM categoria
+[21:39:46] [INFO] SELECT p.id, p.texto, p.opcion_1, p.opcion_2, p.opcion_3, p.opcion_correcta
+             FROM pregunta p
+             JOIN categoria c ON c.id = p.categoria_id
+             WHERE p.estado = 'activa' AND c.nombre = 'Deportes'
+               AND NOT EXISTS (
+                    SELECT 1 FROM pregunta_respondida pr
+                    WHERE pr.pregunta_id = p.id AND pr.usuario_id = 2
+                )
+[21:39:47] [INFO] SELECT id, nombre, color FROM categoria
+[21:39:47] [INFO] SELECT p.id, p.texto, p.opcion_1, p.opcion_2, p.opcion_3, p.opcion_correcta
+             FROM pregunta p
+             JOIN categoria c ON c.id = p.categoria_id
+             WHERE p.estado = 'activa' AND c.nombre = 'Ciencia'
+               AND NOT EXISTS (
+                    SELECT 1 FROM pregunta_respondida pr
+                    WHERE pr.pregunta_id = p.id AND pr.usuario_id = 2
+                )
+[21:39:48] [INFO] SELECT id, nombre, color FROM categoria
+[21:39:48] [INFO] SELECT p.id, p.texto, p.opcion_1, p.opcion_2, p.opcion_3, p.opcion_correcta
+             FROM pregunta p
+             JOIN categoria c ON c.id = p.categoria_id
+             WHERE p.estado = 'activa' AND c.nombre = 'Geografia'
+               AND NOT EXISTS (
+                    SELECT 1 FROM pregunta_respondida pr
+                    WHERE pr.pregunta_id = p.id AND pr.usuario_id = 2
+                )
+[21:39:52] [INFO] SELECT id, nombre, color FROM categoria
+[21:39:53] [INFO] SELECT p.id, p.texto, p.opcion_correcta, c.nombre AS categoria,
+                COUNT(r.id) AS reportes,
+                GROUP_CONCAT(r.motivo SEPARATOR ' | ') AS motivos
+         FROM pregunta p
+         JOIN reporte_pregunta r ON r.pregunta_id = p.id AND r.estado = 'pendiente'
+         LEFT JOIN categoria c ON c.id = p.categoria_id
+         WHERE p.estado = 'activa'
+         GROUP BY p.id, p.texto, p.opcion_correcta, c.nombre
+         HAVING COUNT(r.id) >= 1
+         ORDER BY reportes DESC
+[21:39:53] [INFO] SELECT COUNT(*) AS total
+         FROM pregunta p JOIN usuario u ON u.id = p.creador_id
+         WHERE p.estado = 'pendiente' AND u.rol = 'jugador'
+[21:39:53] [INFO] SELECT id, nombre, color FROM categoria
+[21:39:53] [INFO] SELECT p.id, p.texto, p.opcion_1, p.opcion_2, p.opcion_3, p.opcion_correcta
+             FROM pregunta p
+             JOIN categoria c ON c.id = p.categoria_id
+             WHERE p.estado = 'activa' AND c.nombre = 'Ciencia'
+               AND NOT EXISTS (
+                    SELECT 1 FROM pregunta_respondida pr
+                    WHERE pr.pregunta_id = p.id AND pr.usuario_id = 2
+                )
+[21:39:54] [INFO] SELECT id, nombre, color FROM categoria
+[21:39:54] [INFO] SELECT p.id, p.texto, p.opcion_1, p.opcion_2, p.opcion_3, p.opcion_correcta
+             FROM pregunta p
+             JOIN categoria c ON c.id = p.categoria_id
+             WHERE p.estado = 'activa' AND c.nombre = 'Ciencia'
+               AND NOT EXISTS (
+                    SELECT 1 FROM pregunta_respondida pr
+                    WHERE pr.pregunta_id = p.id AND pr.usuario_id = 2
+                )
+[21:39:55] [INFO] SELECT id, nombre, color FROM categoria
+[21:39:55] [INFO] SELECT p.id, p.texto, p.opcion_1, p.opcion_2, p.opcion_3, p.opcion_correcta
+             FROM pregunta p
+             JOIN categoria c ON c.id = p.categoria_id
+             WHERE p.estado = 'activa' AND c.nombre = 'Arte'
+               AND NOT EXISTS (
+                    SELECT 1 FROM pregunta_respondida pr
+                    WHERE pr.pregunta_id = p.id AND pr.usuario_id = 2
+                )
+[21:39:56] [INFO] SELECT id, nombre, color FROM categoria
+[21:39:56] [INFO] SELECT p.id, p.texto, p.opcion_1, p.opcion_2, p.opcion_3, p.opcion_correcta
+             FROM pregunta p
+             JOIN categoria c ON c.id = p.categoria_id
+             WHERE p.estado = 'activa' AND c.nombre = 'Historia'
+               AND NOT EXISTS (
+                    SELECT 1 FROM pregunta_respondida pr
+                    WHERE pr.pregunta_id = p.id AND pr.usuario_id = 2
+                )
+[21:39:56] [INFO] SELECT id, nombre, color FROM categoria
+[21:39:56] [INFO] SELECT p.id, p.texto, p.opcion_1, p.opcion_2, p.opcion_3, p.opcion_correcta
+             FROM pregunta p
+             JOIN categoria c ON c.id = p.categoria_id
+             WHERE p.estado = 'activa' AND c.nombre = 'Ciencia'
+               AND NOT EXISTS (
+                    SELECT 1 FROM pregunta_respondida pr
+                    WHERE pr.pregunta_id = p.id AND pr.usuario_id = 2
+                )
+[21:39:56] [INFO] SELECT id, nombre, color FROM categoria
+[21:39:56] [INFO] SELECT p.id, p.texto, p.opcion_1, p.opcion_2, p.opcion_3, p.opcion_correcta
+             FROM pregunta p
+             JOIN categoria c ON c.id = p.categoria_id
+             WHERE p.estado = 'activa' AND c.nombre = 'Historia'
+               AND NOT EXISTS (
+                    SELECT 1 FROM pregunta_respondida pr
+                    WHERE pr.pregunta_id = p.id AND pr.usuario_id = 2
+                )
+[21:39:56] [INFO] SELECT id, nombre, color FROM categoria
+[21:39:56] [INFO] SELECT p.id, p.texto, p.opcion_1, p.opcion_2, p.opcion_3, p.opcion_correcta
+             FROM pregunta p
+             JOIN categoria c ON c.id = p.categoria_id
+             WHERE p.estado = 'activa' AND c.nombre = 'Cine y TV'
+               AND NOT EXISTS (
+                    SELECT 1 FROM pregunta_respondida pr
+                    WHERE pr.pregunta_id = p.id AND pr.usuario_id = 2
+                )
+[21:39:58] [INFO] SELECT id, nombre, color FROM categoria
+[21:39:58] [INFO] SELECT p.id, p.texto, p.opcion_1, p.opcion_2, p.opcion_3, p.opcion_correcta
+             FROM pregunta p
+             JOIN categoria c ON c.id = p.categoria_id
+             WHERE p.estado = 'activa' AND c.nombre = 'Ciencia'
+               AND NOT EXISTS (
+                    SELECT 1 FROM pregunta_respondida pr
+                    WHERE pr.pregunta_id = p.id AND pr.usuario_id = 2
+                )
+[21:40:00] [INFO] SELECT id, nombre, color FROM categoria
+[21:40:00] [INFO] SELECT p.id, p.texto, p.opcion_1, p.opcion_2, p.opcion_3, p.opcion_correcta
+             FROM pregunta p
+             JOIN categoria c ON c.id = p.categoria_id
+             WHERE p.estado = 'activa' AND c.nombre = 'Historia'
+               AND NOT EXISTS (
+                    SELECT 1 FROM pregunta_respondida pr
+                    WHERE pr.pregunta_id = p.id AND pr.usuario_id = 2
+                )
+[21:40:31] [INFO] SELECT p.id, p.texto, p.opcion_correcta, c.nombre AS categoria,
+                COUNT(r.id) AS reportes,
+                GROUP_CONCAT(r.motivo SEPARATOR ' | ') AS motivos
+         FROM pregunta p
+         JOIN reporte_pregunta r ON r.pregunta_id = p.id AND r.estado = 'pendiente'
+         LEFT JOIN categoria c ON c.id = p.categoria_id
+         WHERE p.estado = 'activa'
+         GROUP BY p.id, p.texto, p.opcion_correcta, c.nombre
+         HAVING COUNT(r.id) >= 1
+         ORDER BY reportes DESC
+[21:40:31] [INFO] SELECT COUNT(*) AS total
+         FROM pregunta p JOIN usuario u ON u.id = p.creador_id
+         WHERE p.estado = 'pendiente' AND u.rol = 'jugador'
+[21:41:31] [INFO] SELECT p.id, p.texto, p.opcion_correcta, c.nombre AS categoria,
+                COUNT(r.id) AS reportes,
+                GROUP_CONCAT(r.motivo SEPARATOR ' | ') AS motivos
+         FROM pregunta p
+         JOIN reporte_pregunta r ON r.pregunta_id = p.id AND r.estado = 'pendiente'
+         LEFT JOIN categoria c ON c.id = p.categoria_id
+         WHERE p.estado = 'activa'
+         GROUP BY p.id, p.texto, p.opcion_correcta, c.nombre
+         HAVING COUNT(r.id) >= 1
+         ORDER BY reportes DESC
+[21:41:31] [INFO] SELECT COUNT(*) AS total
+         FROM pregunta p JOIN usuario u ON u.id = p.creador_id
+         WHERE p.estado = 'pendiente' AND u.rol = 'jugador'
+[21:41:44] [INFO] SELECT p.id, p.texto, p.opcion_correcta, c.nombre AS categoria,
+                COUNT(r.id) AS reportes,
+                GROUP_CONCAT(r.motivo SEPARATOR ' | ') AS motivos
+         FROM pregunta p
+         JOIN reporte_pregunta r ON r.pregunta_id = p.id AND r.estado = 'pendiente'
+         LEFT JOIN categoria c ON c.id = p.categoria_id
+         WHERE p.estado = 'activa'
+         GROUP BY p.id, p.texto, p.opcion_correcta, c.nombre
+         HAVING COUNT(r.id) >= 1
+         ORDER BY reportes DESC
+[21:41:45] [INFO] SELECT COUNT(*) AS total
+         FROM pregunta p JOIN usuario u ON u.id = p.creador_id
+         WHERE p.estado = 'pendiente' AND u.rol = 'jugador'
+[21:41:53] [INFO] SELECT p.id, p.texto, p.opcion_correcta, c.nombre AS categoria,
+                COUNT(r.id) AS reportes,
+                GROUP_CONCAT(r.motivo SEPARATOR ' | ') AS motivos
+         FROM pregunta p
+         JOIN reporte_pregunta r ON r.pregunta_id = p.id AND r.estado = 'pendiente'
+         LEFT JOIN categoria c ON c.id = p.categoria_id
+         WHERE p.estado = 'activa'
+         GROUP BY p.id, p.texto, p.opcion_correcta, c.nombre
+         HAVING COUNT(r.id) >= 1
+         ORDER BY reportes DESC
+[21:41:53] [INFO] SELECT COUNT(*) AS total
+         FROM pregunta p JOIN usuario u ON u.id = p.creador_id
+         WHERE p.estado = 'pendiente' AND u.rol = 'jugador'

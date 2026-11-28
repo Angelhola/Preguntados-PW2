@@ -1,0 +1,15 @@
+[19:58:30] [INFO] SELECT * FROM usuario WHERE usuario = 'g77'
+[19:58:52] [INFO] SELECT id FROM usuario WHERE usuario = 'g77' OR email = 'gonyluci@gmail.com'
+[19:58:52] [INFO] INSERT INTO usuario (usuario, email, password, nombre_completo, anio_nacimiento, genero, foto_perfil, ciudad, pais, region, token_verificacion)
+            VALUES ('g77', 'gonyluci@gmail.com', '81dc9bdb52d04dc20036dbd8313ed055', 'gonzalo iannicelli', 2006, 'masculino', '', 'Buenos Aires', 'Argentina', 'Autonomous City of Buenos Aires', '941264da6bddb5550927dbe7d53c4b86')
+[20:04:40] [INFO] SELECT id FROM usuario WHERE usuario = 'g77' OR email = 'gonyluci@gmail.com'
+[20:04:40] [INFO] INSERT INTO usuario (usuario, email, password, nombre_completo, anio_nacimiento, genero, foto_perfil, ciudad, pais, region, token_verificacion)
+            VALUES ('g77', 'gonyluci@gmail.com', '81dc9bdb52d04dc20036dbd8313ed055', 'gonzalo iannicelli', 2006, 'masculino', '', 'Buenos Aires', 'Argentina', 'Autonomous City of Buenos Aires', '648373f1b06e363601b3b0d9f7b83335')
+[20:26:57] [INFO] UPDATE usuario SET verificado = 1, token_verificacion = NULL WHERE token_verificacion = '648373f1b06e363601b3b0d9f7b83335'
+[20:27:16] [INFO] SELECT id, usuario FROM usuario WHERE usuario = 'g77' AND password = '81dc9bdb52d04dc20036dbd8313ed055' AND verificado = 1
+[20:54:51] [INFO] SELECT * FROM usuario WHERE usuario = 'g77'
+[20:55:10] [INFO] SELECT id FROM usuario WHERE usuario = 'g77' OR email = 'gonzaiannicelli@gmail.com'
+[20:55:25] [INFO] SELECT id, usuario FROM usuario WHERE usuario = 'g77' AND password = '81dc9bdb52d04dc20036dbd8313ed055' AND verificado = 1
+[20:55:39] [INFO] SELECT * FROM usuario WHERE usuario = 'g77'
+[21:20:44] [INFO] SELECT * FROM usuario WHERE usuario = 'g77'
+[21:23:57] [INFO] SELECT * FROM usuario WHERE usuario = 'g77'

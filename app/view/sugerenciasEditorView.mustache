@@ -1,0 +1,52 @@
+<div class="lobby-barra">
+    <span class="subtitulo-arcade" style="margin:0">EDITOR: {{usuario}}</span>
+    <a class="lobby-mini" href="editor/panel">VOLVER</a>
+</div>
+
+<h1 class="titulo-arcade">SUGERENCIAS</h1>
+
+{{^hayPendientes}}
+    <p class="subtitulo-arcade">NO HAY SUGERENCIAS PENDIENTES</p>
+{{/hayPendientes}}
+
+{{#sugerencias}}
+    <div class="tarjeta-arcade" id="sugerencia-{{id}}" style="margin-bottom:16px">
+        <p>{{texto}}</p>
+        <span>{{categoria}} - sugerida por {{autor}}</span>
+        <p style="font-size:12px; color:#00ff66">Correcta: {{opcion_correcta}}</p>
+        <p style="font-size:12px">Incorrectas: {{opcion_1}} | {{opcion_2}} | {{opcion_3}}</p>
+        <button class="boton-arcade btn-resolver" data-id="{{id}}" data-accion="aprobar">APROBAR</button>
+        <button class="boton-arcade btn-resolver" data-id="{{id}}" data-accion="desaprobar">DESAPROBAR</button>
+        <a class="boton-arcade" href="editor/editar?id={{id}}" style="text-decoration:none; display:block; text-align:center;">EDITAR</a>
+    </div>
+{{/sugerencias}}
+
+<script>
+    let total = Number("{{total}}");
+
+    document.querySelectorAll(".btn-resolver").forEach(function (boton) {
+        boton.addEventListener("click", function () {
+            const aprobar = boton.dataset.accion === "aprobar";
+            if (!confirm(aprobar ? "¿Aprobar esta pregunta?" : "¿Desaprobar esta pregunta?")) return;
+
+            const datos = new URLSearchParams();
+            datos.append("id", boton.dataset.id);
+            datos.append("accion", boton.dataset.accion);
+            fetch("editor/resolverSugerencia", { method: "POST", body: datos })
+                    .then(r => r.json())
+                    .then(function (res) {
+                        if (!res.ok) return;
+                        document.getElementById("sugerencia-" + boton.dataset.id).remove();
+                        total--;
+                        if (total === 0) location.reload();
+                    });
+        });
+    });
+
+    // Cada 15 s revisa si llegaron sugerencias nuevas
+    setInterval(function () {
+        fetch("editor/cantidadReportes")
+                .then(r => r.json())
+                .then(function (j) { if (j.sugerencias !== total) location.reload(); });
+    }, 15000);
+</script>

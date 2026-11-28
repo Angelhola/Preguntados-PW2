@@ -1,0 +1,54 @@
+<div class="lobby-barra">
+    <span class="subtitulo-arcade" style="margin:0">PLAYER: {{usuario}}</span>
+    <a class="lobby-mini" href="evento/lobby">VOLVER</a>
+</div>
+
+<h1 class="titulo-arcade">SUGERIR PREGUNTA</h1>
+
+<div style="max-width: 500px; margin: 0 auto; background: rgba(0,0,0,0.5); padding: 20px; border: 4px solid #ffe600;">
+
+    {{#ok}}
+        <p class="subtitulo-arcade" style="color:#00ff66">¡GRACIAS! TU PREGUNTA ESTÁ EN REVISIÓN</p>
+    {{/ok}}
+    {{#mensajeError}}
+        <p class="subtitulo-arcade" style="color:#ff0055">{{mensajeError}}</p>
+    {{/mensajeError}}
+
+    {{#puedeSugerir}}
+        <p class="subtitulo-arcade">TE QUEDAN {{restantes}} SUGERENCIAS HOY</p>
+        <form action="sugerencia/enviar" method="POST" style="display:flex; flex-direction:column; gap:12px;">
+            <input type="text" name="texto" placeholder="Escribí la pregunta..." maxlength="500" required style="padding:10px; font-family:inherit;">
+            <input type="text" name="opcion_1" placeholder="Opción incorrecta 1" maxlength="255" required style="padding:10px; font-family:inherit;">
+            <input type="text" name="opcion_2" placeholder="Opción incorrecta 2" maxlength="255" required style="padding:10px; font-family:inherit;">
+            <input type="text" name="opcion_3" placeholder="Opción incorrecta 3" maxlength="255" required style="padding:10px; font-family:inherit;">
+            <input type="text" name="opcion_correcta" placeholder="Opción correcta" maxlength="255" required style="padding:10px; font-family:inherit; border:3px solid #00ff66;">
+            <select name="categoria_id" required style="padding:10px; font-family:inherit; color:#000; background:#fff;">
+                <option value="">Elegí una categoría</option>
+                {{#categorias}}
+                    <option value="{{id}}">{{nombre}}</option>
+                {{/categorias}}
+            </select>
+            <button type="submit" class="boton-arcade">ENVIAR SUGERENCIA</button>
+        </form>
+    {{/puedeSugerir}}
+    {{^puedeSugerir}}
+        <p class="subtitulo-arcade">LLEGASTE AL LÍMITE DE HOY. ¡VOLVÉ MAÑANA!</p>
+    {{/puedeSugerir}}
+</div>
+
+<h2 class="subtitulo-arcade" style="margin-top:30px; text-align:center;">MIS SUGERENCIAS</h2>
+
+<div style="max-width: 500px; margin: 0 auto 30px;">
+    {{^haySugerencias}}
+        <p class="subtitulo-arcade" style="text-align:center;">TODAVÍA NO SUGERISTE NINGUNA</p>
+    {{/haySugerencias}}
+    {{#mias}}
+        <div style="background: rgba(0,0,0,0.5); border: 2px solid #00e5ff; padding: 12px; margin-bottom: 10px;">
+            <p>{{texto}}</p>
+            <span style="font-size:12px;">{{categoria}}</span>
+            {{#enRevision}}<b style="color:#ffe600; float:right;">EN REVISIÓN</b>{{/enRevision}}
+            {{#aprobada}}<b style="color:#00ff66; float:right;">APROBADA</b>{{/aprobada}}
+            {{#desaprobada}}<b style="color:#ff0055; float:right;">DESAPROBADA</b>{{/desaprobada}}
+        </div>
+    {{/mias}}
+</div>

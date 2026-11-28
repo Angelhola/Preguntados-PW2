@@ -84,4 +84,37 @@ class EditorModel {
         $fila = $this->database->queryOne("SELECT COUNT(*) AS total FROM pregunta");
         return (int) $fila['total'];
     }
+
+    public function getSugerencias()
+    {
+        return $this->database->queryAll(
+            "SELECT p.id, p.texto, p.opcion_1, p.opcion_2, p.opcion_3, p.opcion_correcta,
+                c.nombre AS categoria, u.usuario AS autor
+         FROM pregunta p
+         JOIN usuario u ON u.id = p.creador_id
+         LEFT JOIN categoria c ON c.id = p.categoria_id
+         WHERE p.estado = 'pendiente' AND u.rol = 'jugador'
+         ORDER BY p.id ASC"
+        );
+    }
+
+    public function contarSugerencias(): int
+    {
+        $f = $this->database->queryOne(
+            "SELECT COUNT(*) AS total
+         FROM pregunta p JOIN usuario u ON u.id = p.creador_id
+         WHERE p.estado = 'pendiente' AND u.rol = 'jugador'"
+        );
+        return (int) $f['total'];
+    }
+
+    public function resolverSugerencia(int $id, bool $aprobar): bool
+    {
+        $estado = $aprobar ? 'activa' : 'dada_de_baja';
+        $filas = $this->database->executePrepared(
+            "UPDATE pregunta SET estado = ? WHERE id = ? AND estado = 'pendiente'",
+            [$estado, $id]
+        );
+        return $filas > 0;
+    }
 }

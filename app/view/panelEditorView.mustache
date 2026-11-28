@@ -1,6 +1,7 @@
 <div class="lobby-barra">
     <span class="subtitulo-arcade" style="margin:0">EDITOR: {{usuario}}</span>
     <div>
+        <a class="lobby-mini" href="editor/sugerencias">SUGERENCIAS <b id="badgeSugerencias" hidden></b></a>
         <a class="lobby-mini" href="editor/reportes">REPORTES <b id="badgeReportes" hidden></b></a>
         <a class="lobby-mini" href="evento/lobby">VOLVER</a>
     </div>
@@ -97,6 +98,9 @@
             fetch("editor/cantidadReportes")
                     .then(r => r.json())
                     .then(function (j) {
+                        const s = document.getElementById("badgeSugerencias");
+                        s.textContent = "(" + j.sugerencias + ")";
+                        s.hidden = j.sugerencias === 0;
                         const b = document.getElementById("badgeReportes");
                         b.textContent = "(" + j.cantidad + ")";
                         b.hidden = j.cantidad === 0;

@@ -1,0 +1,960 @@
+[21:20:49] [INFO] SELECT id, usuario,rol FROM usuario WHERE usuario = 'g77' AND password = '81dc9bdb52d04dc20036dbd8313ed055' AND verificado = 1
+[21:21:04] [INFO] SELECT id, nombre, color FROM categoria
+[21:21:15] [INFO] SELECT id, usuario,rol FROM usuario WHERE usuario = 'editor' AND password = '81dc9bdb52d04dc20036dbd8313ed055' AND verificado = 1
+[21:21:15] [INFO] SELECT id, nombre FROM categoria ORDER BY nombre
+[21:21:16] [INFO] SELECT id, texto, estado FROM pregunta ORDER BY id DESC
+[21:21:16] [INFO] SELECT p.id, p.texto, p.opcion_correcta, c.nombre AS categoria,
+                COUNT(r.id) AS reportes,
+                GROUP_CONCAT(r.motivo SEPARATOR ' | ') AS motivos
+         FROM pregunta p
+         JOIN reporte_pregunta r ON r.pregunta_id = p.id AND r.estado = 'pendiente'
+         LEFT JOIN categoria c ON c.id = p.categoria_id
+         WHERE p.estado = 'activa'
+         GROUP BY p.id, p.texto, p.opcion_correcta, c.nombre
+         HAVING COUNT(r.id) >= 1
+         ORDER BY reportes DESC
+[21:21:26] [INFO] SELECT p.id, p.texto, p.opcion_correcta, c.nombre AS categoria,
+                COUNT(r.id) AS reportes,
+                GROUP_CONCAT(r.motivo SEPARATOR ' | ') AS motivos
+         FROM pregunta p
+         JOIN reporte_pregunta r ON r.pregunta_id = p.id AND r.estado = 'pendiente'
+         LEFT JOIN categoria c ON c.id = p.categoria_id
+         WHERE p.estado = 'activa'
+         GROUP BY p.id, p.texto, p.opcion_correcta, c.nombre
+         HAVING COUNT(r.id) >= 1
+         ORDER BY reportes DESC
+[21:21:36] [INFO] SELECT id, nombre FROM categoria ORDER BY nombre
+[21:21:36] [INFO] SELECT id, texto, estado FROM pregunta ORDER BY id DESC
+[21:21:36] [INFO] SELECT p.id, p.texto, p.opcion_correcta, c.nombre AS categoria,
+                COUNT(r.id) AS reportes,
+                GROUP_CONCAT(r.motivo SEPARATOR ' | ') AS motivos
+         FROM pregunta p
+         JOIN reporte_pregunta r ON r.pregunta_id = p.id AND r.estado = 'pendiente'
+         LEFT JOIN categoria c ON c.id = p.categoria_id
+         WHERE p.estado = 'activa'
+         GROUP BY p.id, p.texto, p.opcion_correcta, c.nombre
+         HAVING COUNT(r.id) >= 1
+         ORDER BY reportes DESC
+[21:21:37] [INFO] SELECT p.id, p.texto, p.opcion_correcta, c.nombre AS categoria,
+                COUNT(r.id) AS reportes,
+                GROUP_CONCAT(r.motivo SEPARATOR ' | ') AS motivos
+         FROM pregunta p
+         JOIN reporte_pregunta r ON r.pregunta_id = p.id AND r.estado = 'pendiente'
+         LEFT JOIN categoria c ON c.id = p.categoria_id
+         WHERE p.estado = 'activa'
+         GROUP BY p.id, p.texto, p.opcion_correcta, c.nombre
+         HAVING COUNT(r.id) >= 1
+         ORDER BY reportes DESC
+[21:21:53] [INFO] SELECT p.id, p.texto, p.opcion_correcta, c.nombre AS categoria,
+                COUNT(r.id) AS reportes,
+                GROUP_CONCAT(r.motivo SEPARATOR ' | ') AS motivos
+         FROM pregunta p
+         JOIN reporte_pregunta r ON r.pregunta_id = p.id AND r.estado = 'pendiente'
+         LEFT JOIN categoria c ON c.id = p.categoria_id
+         WHERE p.estado = 'activa'
+         GROUP BY p.id, p.texto, p.opcion_correcta, c.nombre
+         HAVING COUNT(r.id) >= 1
+         ORDER BY reportes DESC
+[21:22:09] [INFO] SELECT p.id, p.texto, p.opcion_correcta, c.nombre AS categoria,
+                COUNT(r.id) AS reportes,
+                GROUP_CONCAT(r.motivo SEPARATOR ' | ') AS motivos
+         FROM pregunta p
+         JOIN reporte_pregunta r ON r.pregunta_id = p.id AND r.estado = 'pendiente'
+         LEFT JOIN categoria c ON c.id = p.categoria_id
+         WHERE p.estado = 'activa'
+         GROUP BY p.id, p.texto, p.opcion_correcta, c.nombre
+         HAVING COUNT(r.id) >= 1
+         ORDER BY reportes DESC
+[21:22:23] [INFO] SELECT p.id, p.texto, p.opcion_correcta, c.nombre AS categoria,
+                COUNT(r.id) AS reportes,
+                GROUP_CONCAT(r.motivo SEPARATOR ' | ') AS motivos
+         FROM pregunta p
+         JOIN reporte_pregunta r ON r.pregunta_id = p.id AND r.estado = 'pendiente'
+         LEFT JOIN categoria c ON c.id = p.categoria_id
+         WHERE p.estado = 'activa'
+         GROUP BY p.id, p.texto, p.opcion_correcta, c.nombre
+         HAVING COUNT(r.id) >= 1
+         ORDER BY reportes DESC
+[21:22:24] [INFO] SELECT id, nombre FROM categoria ORDER BY nombre
+[21:22:24] [INFO] SELECT id, texto, estado FROM pregunta ORDER BY id DESC
+[21:22:24] [INFO] SELECT p.id, p.texto, p.opcion_correcta, c.nombre AS categoria,
+                COUNT(r.id) AS reportes,
+                GROUP_CONCAT(r.motivo SEPARATOR ' | ') AS motivos
+         FROM pregunta p
+         JOIN reporte_pregunta r ON r.pregunta_id = p.id AND r.estado = 'pendiente'
+         LEFT JOIN categoria c ON c.id = p.categoria_id
+         WHERE p.estado = 'activa'
+         GROUP BY p.id, p.texto, p.opcion_correcta, c.nombre
+         HAVING COUNT(r.id) >= 1
+         ORDER BY reportes DESC
+[21:22:40] [INFO] SELECT p.id, p.texto, p.opcion_correcta, c.nombre AS categoria,
+                COUNT(r.id) AS reportes,
+                GROUP_CONCAT(r.motivo SEPARATOR ' | ') AS motivos
+         FROM pregunta p
+         JOIN reporte_pregunta r ON r.pregunta_id = p.id AND r.estado = 'pendiente'
+         LEFT JOIN categoria c ON c.id = p.categoria_id
+         WHERE p.estado = 'activa'
+         GROUP BY p.id, p.texto, p.opcion_correcta, c.nombre
+         HAVING COUNT(r.id) >= 1
+         ORDER BY reportes DESC
+[21:22:55] [INFO] SELECT p.id, p.texto, p.opcion_correcta, c.nombre AS categoria,
+                COUNT(r.id) AS reportes,
+                GROUP_CONCAT(r.motivo SEPARATOR ' | ') AS motivos
+         FROM pregunta p
+         JOIN reporte_pregunta r ON r.pregunta_id = p.id AND r.estado = 'pendiente'
+         LEFT JOIN categoria c ON c.id = p.categoria_id
+         WHERE p.estado = 'activa'
+         GROUP BY p.id, p.texto, p.opcion_correcta, c.nombre
+         HAVING COUNT(r.id) >= 1
+         ORDER BY reportes DESC
+[21:23:10] [INFO] SELECT p.id, p.texto, p.opcion_correcta, c.nombre AS categoria,
+                COUNT(r.id) AS reportes,
+                GROUP_CONCAT(r.motivo SEPARATOR ' | ') AS motivos
+         FROM pregunta p
+         JOIN reporte_pregunta r ON r.pregunta_id = p.id AND r.estado = 'pendiente'
+         LEFT JOIN categoria c ON c.id = p.categoria_id
+         WHERE p.estado = 'activa'
+         GROUP BY p.id, p.texto, p.opcion_correcta, c.nombre
+         HAVING COUNT(r.id) >= 1
+         ORDER BY reportes DESC
+[21:23:25] [INFO] SELECT p.id, p.texto, p.opcion_correcta, c.nombre AS categoria,
+                COUNT(r.id) AS reportes,
+                GROUP_CONCAT(r.motivo SEPARATOR ' | ') AS motivos
+         FROM pregunta p
+         JOIN reporte_pregunta r ON r.pregunta_id = p.id AND r.estado = 'pendiente'
+         LEFT JOIN categoria c ON c.id = p.categoria_id
+         WHERE p.estado = 'activa'
+         GROUP BY p.id, p.texto, p.opcion_correcta, c.nombre
+         HAVING COUNT(r.id) >= 1
+         ORDER BY reportes DESC
+[21:23:39] [INFO] SELECT p.id, p.texto, p.opcion_correcta, c.nombre AS categoria,
+                COUNT(r.id) AS reportes,
+                GROUP_CONCAT(r.motivo SEPARATOR ' | ') AS motivos
+         FROM pregunta p
+         JOIN reporte_pregunta r ON r.pregunta_id = p.id AND r.estado = 'pendiente'
+         LEFT JOIN categoria c ON c.id = p.categoria_id
+         WHERE p.estado = 'activa'
+         GROUP BY p.id, p.texto, p.opcion_correcta, c.nombre
+         HAVING COUNT(r.id) >= 1
+         ORDER BY reportes DESC
+[21:23:55] [INFO] SELECT p.id, p.texto, p.opcion_correcta, c.nombre AS categoria,
+                COUNT(r.id) AS reportes,
+                GROUP_CONCAT(r.motivo SEPARATOR ' | ') AS motivos
+         FROM pregunta p
+         JOIN reporte_pregunta r ON r.pregunta_id = p.id AND r.estado = 'pendiente'
+         LEFT JOIN categoria c ON c.id = p.categoria_id
+         WHERE p.estado = 'activa'
+         GROUP BY p.id, p.texto, p.opcion_correcta, c.nombre
+         HAVING COUNT(r.id) >= 1
+         ORDER BY reportes DESC
+[21:24:09] [INFO] SELECT p.id, p.texto, p.opcion_correcta, c.nombre AS categoria,
+                COUNT(r.id) AS reportes,
+                GROUP_CONCAT(r.motivo SEPARATOR ' | ') AS motivos
+         FROM pregunta p
+         JOIN reporte_pregunta r ON r.pregunta_id = p.id AND r.estado = 'pendiente'
+         LEFT JOIN categoria c ON c.id = p.categoria_id
+         WHERE p.estado = 'activa'
+         GROUP BY p.id, p.texto, p.opcion_correcta, c.nombre
+         HAVING COUNT(r.id) >= 1
+         ORDER BY reportes DESC
+[21:24:10] [INFO] SELECT id, nombre FROM categoria ORDER BY nombre
+[21:24:10] [INFO] SELECT id, texto, estado FROM pregunta ORDER BY id DESC
+[21:24:10] [INFO] SELECT p.id, p.texto, p.opcion_correcta, c.nombre AS categoria,
+                COUNT(r.id) AS reportes,
+                GROUP_CONCAT(r.motivo SEPARATOR ' | ') AS motivos
+         FROM pregunta p
+         JOIN reporte_pregunta r ON r.pregunta_id = p.id AND r.estado = 'pendiente'
+         LEFT JOIN categoria c ON c.id = p.categoria_id
+         WHERE p.estado = 'activa'
+         GROUP BY p.id, p.texto, p.opcion_correcta, c.nombre
+         HAVING COUNT(r.id) >= 1
+         ORDER BY reportes DESC
+[21:24:26] [INFO] SELECT p.id, p.texto, p.opcion_correcta, c.nombre AS categoria,
+                COUNT(r.id) AS reportes,
+                GROUP_CONCAT(r.motivo SEPARATOR ' | ') AS motivos
+         FROM pregunta p
+         JOIN reporte_pregunta r ON r.pregunta_id = p.id AND r.estado = 'pendiente'
+         LEFT JOIN categoria c ON c.id = p.categoria_id
+         WHERE p.estado = 'activa'
+         GROUP BY p.id, p.texto, p.opcion_correcta, c.nombre
+         HAVING COUNT(r.id) >= 1
+         ORDER BY reportes DESC
+[21:24:41] [INFO] SELECT p.id, p.texto, p.opcion_correcta, c.nombre AS categoria,
+                COUNT(r.id) AS reportes,
+                GROUP_CONCAT(r.motivo SEPARATOR ' | ') AS motivos
+         FROM pregunta p
+         JOIN reporte_pregunta r ON r.pregunta_id = p.id AND r.estado = 'pendiente'
+         LEFT JOIN categoria c ON c.id = p.categoria_id
+         WHERE p.estado = 'activa'
+         GROUP BY p.id, p.texto, p.opcion_correcta, c.nombre
+         HAVING COUNT(r.id) >= 1
+         ORDER BY reportes DESC
+[21:24:56] [INFO] SELECT p.id, p.texto, p.opcion_correcta, c.nombre AS categoria,
+                COUNT(r.id) AS reportes,
+                GROUP_CONCAT(r.motivo SEPARATOR ' | ') AS motivos
+         FROM pregunta p
+         JOIN reporte_pregunta r ON r.pregunta_id = p.id AND r.estado = 'pendiente'
+         LEFT JOIN categoria c ON c.id = p.categoria_id
+         WHERE p.estado = 'activa'
+         GROUP BY p.id, p.texto, p.opcion_correcta, c.nombre
+         HAVING COUNT(r.id) >= 1
+         ORDER BY reportes DESC
+[21:25:11] [INFO] SELECT p.id, p.texto, p.opcion_correcta, c.nombre AS categoria,
+                COUNT(r.id) AS reportes,
+                GROUP_CONCAT(r.motivo SEPARATOR ' | ') AS motivos
+         FROM pregunta p
+         JOIN reporte_pregunta r ON r.pregunta_id = p.id AND r.estado = 'pendiente'
+         LEFT JOIN categoria c ON c.id = p.categoria_id
+         WHERE p.estado = 'activa'
+         GROUP BY p.id, p.texto, p.opcion_correcta, c.nombre
+         HAVING COUNT(r.id) >= 1
+         ORDER BY reportes DESC
+[21:25:26] [INFO] SELECT p.id, p.texto, p.opcion_correcta, c.nombre AS categoria,
+                COUNT(r.id) AS reportes,
+                GROUP_CONCAT(r.motivo SEPARATOR ' | ') AS motivos
+         FROM pregunta p
+         JOIN reporte_pregunta r ON r.pregunta_id = p.id AND r.estado = 'pendiente'
+         LEFT JOIN categoria c ON c.id = p.categoria_id
+         WHERE p.estado = 'activa'
+         GROUP BY p.id, p.texto, p.opcion_correcta, c.nombre
+         HAVING COUNT(r.id) >= 1
+         ORDER BY reportes DESC
+[21:25:41] [INFO] SELECT p.id, p.texto, p.opcion_correcta, c.nombre AS categoria,
+                COUNT(r.id) AS reportes,
+                GROUP_CONCAT(r.motivo SEPARATOR ' | ') AS motivos
+         FROM pregunta p
+         JOIN reporte_pregunta r ON r.pregunta_id = p.id AND r.estado = 'pendiente'
+         LEFT JOIN categoria c ON c.id = p.categoria_id
+         WHERE p.estado = 'activa'
+         GROUP BY p.id, p.texto, p.opcion_correcta, c.nombre
+         HAVING COUNT(r.id) >= 1
+         ORDER BY reportes DESC
+[21:25:56] [INFO] SELECT p.id, p.texto, p.opcion_correcta, c.nombre AS categoria,
+                COUNT(r.id) AS reportes,
+                GROUP_CONCAT(r.motivo SEPARATOR ' | ') AS motivos
+         FROM pregunta p
+         JOIN reporte_pregunta r ON r.pregunta_id = p.id AND r.estado = 'pendiente'
+         LEFT JOIN categoria c ON c.id = p.categoria_id
+         WHERE p.estado = 'activa'
+         GROUP BY p.id, p.texto, p.opcion_correcta, c.nombre
+         HAVING COUNT(r.id) >= 1
+         ORDER BY reportes DESC
+[21:26:52] [INFO] SELECT p.id, p.texto, p.opcion_correcta, c.nombre AS categoria,
+                COUNT(r.id) AS reportes,
+                GROUP_CONCAT(r.motivo SEPARATOR ' | ') AS motivos
+         FROM pregunta p
+         JOIN reporte_pregunta r ON r.pregunta_id = p.id AND r.estado = 'pendiente'
+         LEFT JOIN categoria c ON c.id = p.categoria_id
+         WHERE p.estado = 'activa'
+         GROUP BY p.id, p.texto, p.opcion_correcta, c.nombre
+         HAVING COUNT(r.id) >= 1
+         ORDER BY reportes DESC
+[21:27:10] [INFO] SELECT p.id, p.texto, p.opcion_correcta, c.nombre AS categoria,
+                COUNT(r.id) AS reportes,
+                GROUP_CONCAT(r.motivo SEPARATOR ' | ') AS motivos
+         FROM pregunta p
+         JOIN reporte_pregunta r ON r.pregunta_id = p.id AND r.estado = 'pendiente'
+         LEFT JOIN categoria c ON c.id = p.categoria_id
+         WHERE p.estado = 'activa'
+         GROUP BY p.id, p.texto, p.opcion_correcta, c.nombre
+         HAVING COUNT(r.id) >= 1
+         ORDER BY reportes DESC
+[21:27:26] [INFO] SELECT p.id, p.texto, p.opcion_correcta, c.nombre AS categoria,
+                COUNT(r.id) AS reportes,
+                GROUP_CONCAT(r.motivo SEPARATOR ' | ') AS motivos
+         FROM pregunta p
+         JOIN reporte_pregunta r ON r.pregunta_id = p.id AND r.estado = 'pendiente'
+         LEFT JOIN categoria c ON c.id = p.categoria_id
+         WHERE p.estado = 'activa'
+         GROUP BY p.id, p.texto, p.opcion_correcta, c.nombre
+         HAVING COUNT(r.id) >= 1
+         ORDER BY reportes DESC
+[21:27:41] [INFO] SELECT p.id, p.texto, p.opcion_correcta, c.nombre AS categoria,
+                COUNT(r.id) AS reportes,
+                GROUP_CONCAT(r.motivo SEPARATOR ' | ') AS motivos
+         FROM pregunta p
+         JOIN reporte_pregunta r ON r.pregunta_id = p.id AND r.estado = 'pendiente'
+         LEFT JOIN categoria c ON c.id = p.categoria_id
+         WHERE p.estado = 'activa'
+         GROUP BY p.id, p.texto, p.opcion_correcta, c.nombre
+         HAVING COUNT(r.id) >= 1
+         ORDER BY reportes DESC
+[21:27:56] [INFO] SELECT p.id, p.texto, p.opcion_correcta, c.nombre AS categoria,
+                COUNT(r.id) AS reportes,
+                GROUP_CONCAT(r.motivo SEPARATOR ' | ') AS motivos
+         FROM pregunta p
+         JOIN reporte_pregunta r ON r.pregunta_id = p.id AND r.estado = 'pendiente'
+         LEFT JOIN categoria c ON c.id = p.categoria_id
+         WHERE p.estado = 'activa'
+         GROUP BY p.id, p.texto, p.opcion_correcta, c.nombre
+         HAVING COUNT(r.id) >= 1
+         ORDER BY reportes DESC
+[21:28:11] [INFO] SELECT p.id, p.texto, p.opcion_correcta, c.nombre AS categoria,
+                COUNT(r.id) AS reportes,
+                GROUP_CONCAT(r.motivo SEPARATOR ' | ') AS motivos
+         FROM pregunta p
+         JOIN reporte_pregunta r ON r.pregunta_id = p.id AND r.estado = 'pendiente'
+         LEFT JOIN categoria c ON c.id = p.categoria_id
+         WHERE p.estado = 'activa'
+         GROUP BY p.id, p.texto, p.opcion_correcta, c.nombre
+         HAVING COUNT(r.id) >= 1
+         ORDER BY reportes DESC
+[21:28:52] [INFO] SELECT p.id, p.texto, p.opcion_correcta, c.nombre AS categoria,
+                COUNT(r.id) AS reportes,
+                GROUP_CONCAT(r.motivo SEPARATOR ' | ') AS motivos
+         FROM pregunta p
+         JOIN reporte_pregunta r ON r.pregunta_id = p.id AND r.estado = 'pendiente'
+         LEFT JOIN categoria c ON c.id = p.categoria_id
+         WHERE p.estado = 'activa'
+         GROUP BY p.id, p.texto, p.opcion_correcta, c.nombre
+         HAVING COUNT(r.id) >= 1
+         ORDER BY reportes DESC
+[21:29:37] [INFO] SELECT p.id, p.texto, p.opcion_correcta, c.nombre AS categoria,
+                COUNT(r.id) AS reportes,
+                GROUP_CONCAT(r.motivo SEPARATOR ' | ') AS motivos
+         FROM pregunta p
+         JOIN reporte_pregunta r ON r.pregunta_id = p.id AND r.estado = 'pendiente'
+         LEFT JOIN categoria c ON c.id = p.categoria_id
+         WHERE p.estado = 'activa'
+         GROUP BY p.id, p.texto, p.opcion_correcta, c.nombre
+         HAVING COUNT(r.id) >= 1
+         ORDER BY reportes DESC
+[21:29:40] [INFO] SELECT p.id, p.texto, p.opcion_correcta, c.nombre AS categoria,
+                COUNT(r.id) AS reportes,
+                GROUP_CONCAT(r.motivo SEPARATOR ' | ') AS motivos
+         FROM pregunta p
+         JOIN reporte_pregunta r ON r.pregunta_id = p.id AND r.estado = 'pendiente'
+         LEFT JOIN categoria c ON c.id = p.categoria_id
+         WHERE p.estado = 'activa'
+         GROUP BY p.id, p.texto, p.opcion_correcta, c.nombre
+         HAVING COUNT(r.id) >= 1
+         ORDER BY reportes DESC
+[21:29:55] [INFO] SELECT p.id, p.texto, p.opcion_correcta, c.nombre AS categoria,
+                COUNT(r.id) AS reportes,
+                GROUP_CONCAT(r.motivo SEPARATOR ' | ') AS motivos
+         FROM pregunta p
+         JOIN reporte_pregunta r ON r.pregunta_id = p.id AND r.estado = 'pendiente'
+         LEFT JOIN categoria c ON c.id = p.categoria_id
+         WHERE p.estado = 'activa'
+         GROUP BY p.id, p.texto, p.opcion_correcta, c.nombre
+         HAVING COUNT(r.id) >= 1
+         ORDER BY reportes DESC
+[21:30:11] [INFO] SELECT p.id, p.texto, p.opcion_correcta, c.nombre AS categoria,
+                COUNT(r.id) AS reportes,
+                GROUP_CONCAT(r.motivo SEPARATOR ' | ') AS motivos
+         FROM pregunta p
+         JOIN reporte_pregunta r ON r.pregunta_id = p.id AND r.estado = 'pendiente'
+         LEFT JOIN categoria c ON c.id = p.categoria_id
+         WHERE p.estado = 'activa'
+         GROUP BY p.id, p.texto, p.opcion_correcta, c.nombre
+         HAVING COUNT(r.id) >= 1
+         ORDER BY reportes DESC
+[21:30:26] [INFO] SELECT p.id, p.texto, p.opcion_correcta, c.nombre AS categoria,
+                COUNT(r.id) AS reportes,
+                GROUP_CONCAT(r.motivo SEPARATOR ' | ') AS motivos
+         FROM pregunta p
+         JOIN reporte_pregunta r ON r.pregunta_id = p.id AND r.estado = 'pendiente'
+         LEFT JOIN categoria c ON c.id = p.categoria_id
+         WHERE p.estado = 'activa'
+         GROUP BY p.id, p.texto, p.opcion_correcta, c.nombre
+         HAVING COUNT(r.id) >= 1
+         ORDER BY reportes DESC
+[21:30:41] [INFO] SELECT p.id, p.texto, p.opcion_correcta, c.nombre AS categoria,
+                COUNT(r.id) AS reportes,
+                GROUP_CONCAT(r.motivo SEPARATOR ' | ') AS motivos
+         FROM pregunta p
+         JOIN reporte_pregunta r ON r.pregunta_id = p.id AND r.estado = 'pendiente'
+         LEFT JOIN categoria c ON c.id = p.categoria_id
+         WHERE p.estado = 'activa'
+         GROUP BY p.id, p.texto, p.opcion_correcta, c.nombre
+         HAVING COUNT(r.id) >= 1
+         ORDER BY reportes DESC
+[21:30:56] [INFO] SELECT p.id, p.texto, p.opcion_correcta, c.nombre AS categoria,
+                COUNT(r.id) AS reportes,
+                GROUP_CONCAT(r.motivo SEPARATOR ' | ') AS motivos
+         FROM pregunta p
+         JOIN reporte_pregunta r ON r.pregunta_id = p.id AND r.estado = 'pendiente'
+         LEFT JOIN categoria c ON c.id = p.categoria_id
+         WHERE p.estado = 'activa'
+         GROUP BY p.id, p.texto, p.opcion_correcta, c.nombre
+         HAVING COUNT(r.id) >= 1
+         ORDER BY reportes DESC
+[21:31:11] [INFO] SELECT p.id, p.texto, p.opcion_correcta, c.nombre AS categoria,
+                COUNT(r.id) AS reportes,
+                GROUP_CONCAT(r.motivo SEPARATOR ' | ') AS motivos
+         FROM pregunta p
+         JOIN reporte_pregunta r ON r.pregunta_id = p.id AND r.estado = 'pendiente'
+         LEFT JOIN categoria c ON c.id = p.categoria_id
+         WHERE p.estado = 'activa'
+         GROUP BY p.id, p.texto, p.opcion_correcta, c.nombre
+         HAVING COUNT(r.id) >= 1
+         ORDER BY reportes DESC
+[21:31:26] [INFO] SELECT p.id, p.texto, p.opcion_correcta, c.nombre AS categoria,
+                COUNT(r.id) AS reportes,
+                GROUP_CONCAT(r.motivo SEPARATOR ' | ') AS motivos
+         FROM pregunta p
+         JOIN reporte_pregunta r ON r.pregunta_id = p.id AND r.estado = 'pendiente'
+         LEFT JOIN categoria c ON c.id = p.categoria_id
+         WHERE p.estado = 'activa'
+         GROUP BY p.id, p.texto, p.opcion_correcta, c.nombre
+         HAVING COUNT(r.id) >= 1
+         ORDER BY reportes DESC
+[21:31:52] [INFO] SELECT p.id, p.texto, p.opcion_correcta, c.nombre AS categoria,
+                COUNT(r.id) AS reportes,
+                GROUP_CONCAT(r.motivo SEPARATOR ' | ') AS motivos
+         FROM pregunta p
+         JOIN reporte_pregunta r ON r.pregunta_id = p.id AND r.estado = 'pendiente'
+         LEFT JOIN categoria c ON c.id = p.categoria_id
+         WHERE p.estado = 'activa'
+         GROUP BY p.id, p.texto, p.opcion_correcta, c.nombre
+         HAVING COUNT(r.id) >= 1
+         ORDER BY reportes DESC
+[21:32:52] [INFO] SELECT p.id, p.texto, p.opcion_correcta, c.nombre AS categoria,
+                COUNT(r.id) AS reportes,
+                GROUP_CONCAT(r.motivo SEPARATOR ' | ') AS motivos
+         FROM pregunta p
+         JOIN reporte_pregunta r ON r.pregunta_id = p.id AND r.estado = 'pendiente'
+         LEFT JOIN categoria c ON c.id = p.categoria_id
+         WHERE p.estado = 'activa'
+         GROUP BY p.id, p.texto, p.opcion_correcta, c.nombre
+         HAVING COUNT(r.id) >= 1
+         ORDER BY reportes DESC
+[21:33:52] [INFO] SELECT p.id, p.texto, p.opcion_correcta, c.nombre AS categoria,
+                COUNT(r.id) AS reportes,
+                GROUP_CONCAT(r.motivo SEPARATOR ' | ') AS motivos
+         FROM pregunta p
+         JOIN reporte_pregunta r ON r.pregunta_id = p.id AND r.estado = 'pendiente'
+         LEFT JOIN categoria c ON c.id = p.categoria_id
+         WHERE p.estado = 'activa'
+         GROUP BY p.id, p.texto, p.opcion_correcta, c.nombre
+         HAVING COUNT(r.id) >= 1
+         ORDER BY reportes DESC
+[21:34:52] [INFO] SELECT p.id, p.texto, p.opcion_correcta, c.nombre AS categoria,
+                COUNT(r.id) AS reportes,
+                GROUP_CONCAT(r.motivo SEPARATOR ' | ') AS motivos
+         FROM pregunta p
+         JOIN reporte_pregunta r ON r.pregunta_id = p.id AND r.estado = 'pendiente'
+         LEFT JOIN categoria c ON c.id = p.categoria_id
+         WHERE p.estado = 'activa'
+         GROUP BY p.id, p.texto, p.opcion_correcta, c.nombre
+         HAVING COUNT(r.id) >= 1
+         ORDER BY reportes DESC
+[21:35:52] [INFO] SELECT p.id, p.texto, p.opcion_correcta, c.nombre AS categoria,
+                COUNT(r.id) AS reportes,
+                GROUP_CONCAT(r.motivo SEPARATOR ' | ') AS motivos
+         FROM pregunta p
+         JOIN reporte_pregunta r ON r.pregunta_id = p.id AND r.estado = 'pendiente'
+         LEFT JOIN categoria c ON c.id = p.categoria_id
+         WHERE p.estado = 'activa'
+         GROUP BY p.id, p.texto, p.opcion_correcta, c.nombre
+         HAVING COUNT(r.id) >= 1
+         ORDER BY reportes DESC
+[21:36:52] [INFO] SELECT p.id, p.texto, p.opcion_correcta, c.nombre AS categoria,
+                COUNT(r.id) AS reportes,
+                GROUP_CONCAT(r.motivo SEPARATOR ' | ') AS motivos
+         FROM pregunta p
+         JOIN reporte_pregunta r ON r.pregunta_id = p.id AND r.estado = 'pendiente'
+         LEFT JOIN categoria c ON c.id = p.categoria_id
+         WHERE p.estado = 'activa'
+         GROUP BY p.id, p.texto, p.opcion_correcta, c.nombre
+         HAVING COUNT(r.id) >= 1
+         ORDER BY reportes DESC
+[21:37:16] [INFO] SELECT p.id, p.texto, p.opcion_correcta, c.nombre AS categoria,
+                COUNT(r.id) AS reportes,
+                GROUP_CONCAT(r.motivo SEPARATOR ' | ') AS motivos
+         FROM pregunta p
+         JOIN reporte_pregunta r ON r.pregunta_id = p.id AND r.estado = 'pendiente'
+         LEFT JOIN categoria c ON c.id = p.categoria_id
+         WHERE p.estado = 'activa'
+         GROUP BY p.id, p.texto, p.opcion_correcta, c.nombre
+         HAVING COUNT(r.id) >= 1
+         ORDER BY reportes DESC
+[21:37:26] [INFO] SELECT p.id, p.texto, p.opcion_correcta, c.nombre AS categoria,
+                COUNT(r.id) AS reportes,
+                GROUP_CONCAT(r.motivo SEPARATOR ' | ') AS motivos
+         FROM pregunta p
+         JOIN reporte_pregunta r ON r.pregunta_id = p.id AND r.estado = 'pendiente'
+         LEFT JOIN categoria c ON c.id = p.categoria_id
+         WHERE p.estado = 'activa'
+         GROUP BY p.id, p.texto, p.opcion_correcta, c.nombre
+         HAVING COUNT(r.id) >= 1
+         ORDER BY reportes DESC
+[21:37:41] [INFO] SELECT p.id, p.texto, p.opcion_correcta, c.nombre AS categoria,
+                COUNT(r.id) AS reportes,
+                GROUP_CONCAT(r.motivo SEPARATOR ' | ') AS motivos
+         FROM pregunta p
+         JOIN reporte_pregunta r ON r.pregunta_id = p.id AND r.estado = 'pendiente'
+         LEFT JOIN categoria c ON c.id = p.categoria_id
+         WHERE p.estado = 'activa'
+         GROUP BY p.id, p.texto, p.opcion_correcta, c.nombre
+         HAVING COUNT(r.id) >= 1
+         ORDER BY reportes DESC
+[21:37:56] [INFO] SELECT p.id, p.texto, p.opcion_correcta, c.nombre AS categoria,
+                COUNT(r.id) AS reportes,
+                GROUP_CONCAT(r.motivo SEPARATOR ' | ') AS motivos
+         FROM pregunta p
+         JOIN reporte_pregunta r ON r.pregunta_id = p.id AND r.estado = 'pendiente'
+         LEFT JOIN categoria c ON c.id = p.categoria_id
+         WHERE p.estado = 'activa'
+         GROUP BY p.id, p.texto, p.opcion_correcta, c.nombre
+         HAVING COUNT(r.id) >= 1
+         ORDER BY reportes DESC
+[21:38:11] [INFO] SELECT p.id, p.texto, p.opcion_correcta, c.nombre AS categoria,
+                COUNT(r.id) AS reportes,
+                GROUP_CONCAT(r.motivo SEPARATOR ' | ') AS motivos
+         FROM pregunta p
+         JOIN reporte_pregunta r ON r.pregunta_id = p.id AND r.estado = 'pendiente'
+         LEFT JOIN categoria c ON c.id = p.categoria_id
+         WHERE p.estado = 'activa'
+         GROUP BY p.id, p.texto, p.opcion_correcta, c.nombre
+         HAVING COUNT(r.id) >= 1
+         ORDER BY reportes DESC
+[21:38:52] [INFO] SELECT p.id, p.texto, p.opcion_correcta, c.nombre AS categoria,
+                COUNT(r.id) AS reportes,
+                GROUP_CONCAT(r.motivo SEPARATOR ' | ') AS motivos
+         FROM pregunta p
+         JOIN reporte_pregunta r ON r.pregunta_id = p.id AND r.estado = 'pendiente'
+         LEFT JOIN categoria c ON c.id = p.categoria_id
+         WHERE p.estado = 'activa'
+         GROUP BY p.id, p.texto, p.opcion_correcta, c.nombre
+         HAVING COUNT(r.id) >= 1
+         ORDER BY reportes DESC
+[21:39:03] [INFO] SELECT p.id, p.texto, p.opcion_correcta, c.nombre AS categoria,
+                COUNT(r.id) AS reportes,
+                GROUP_CONCAT(r.motivo SEPARATOR ' | ') AS motivos
+         FROM pregunta p
+         JOIN reporte_pregunta r ON r.pregunta_id = p.id AND r.estado = 'pendiente'
+         LEFT JOIN categoria c ON c.id = p.categoria_id
+         WHERE p.estado = 'activa'
+         GROUP BY p.id, p.texto, p.opcion_correcta, c.nombre
+         HAVING COUNT(r.id) >= 1
+         ORDER BY reportes DESC
+[21:39:11] [INFO] SELECT p.id, p.texto, p.opcion_correcta, c.nombre AS categoria,
+                COUNT(r.id) AS reportes,
+                GROUP_CONCAT(r.motivo SEPARATOR ' | ') AS motivos
+         FROM pregunta p
+         JOIN reporte_pregunta r ON r.pregunta_id = p.id AND r.estado = 'pendiente'
+         LEFT JOIN categoria c ON c.id = p.categoria_id
+         WHERE p.estado = 'activa'
+         GROUP BY p.id, p.texto, p.opcion_correcta, c.nombre
+         HAVING COUNT(r.id) >= 1
+         ORDER BY reportes DESC
+[21:39:20] [INFO] SELECT id, nombre FROM categoria ORDER BY nombre
+[21:39:20] [INFO] SELECT id, texto, estado FROM pregunta ORDER BY id DESC
+[21:39:20] [INFO] SELECT p.id, p.texto, p.opcion_correcta, c.nombre AS categoria,
+                COUNT(r.id) AS reportes,
+                GROUP_CONCAT(r.motivo SEPARATOR ' | ') AS motivos
+         FROM pregunta p
+         JOIN reporte_pregunta r ON r.pregunta_id = p.id AND r.estado = 'pendiente'
+         LEFT JOIN categoria c ON c.id = p.categoria_id
+         WHERE p.estado = 'activa'
+         GROUP BY p.id, p.texto, p.opcion_correcta, c.nombre
+         HAVING COUNT(r.id) >= 1
+         ORDER BY reportes DESC
+[21:39:26] [INFO] SELECT p.id, p.texto, p.opcion_1, p.opcion_2, p.opcion_3, p.opcion_correcta, p.estado,
+        p.fecha_creacion, p.categoria_id, c.nombre AS categoria, u.usuario AS creador
+         FROM pregunta p
+         LEFT JOIN categoria c ON c.id = p.categoria_id
+         LEFT JOIN usuario u ON u.id = p.creador_id
+         WHERE p.id = 21
+[21:39:26] [INFO] SELECT id, nombre FROM categoria ORDER BY nombre
+[21:39:34] [INFO] SELECT id, nombre FROM categoria ORDER BY nombre
+[21:39:34] [INFO] SELECT id, texto, estado FROM pregunta ORDER BY id DESC
+[21:39:34] [INFO] SELECT p.id, p.texto, p.opcion_correcta, c.nombre AS categoria,
+                COUNT(r.id) AS reportes,
+                GROUP_CONCAT(r.motivo SEPARATOR ' | ') AS motivos
+         FROM pregunta p
+         JOIN reporte_pregunta r ON r.pregunta_id = p.id AND r.estado = 'pendiente'
+         LEFT JOIN categoria c ON c.id = p.categoria_id
+         WHERE p.estado = 'activa'
+         GROUP BY p.id, p.texto, p.opcion_correcta, c.nombre
+         HAVING COUNT(r.id) >= 1
+         ORDER BY reportes DESC
+[21:39:50] [INFO] SELECT p.id, p.texto, p.opcion_correcta, c.nombre AS categoria,
+                COUNT(r.id) AS reportes,
+                GROUP_CONCAT(r.motivo SEPARATOR ' | ') AS motivos
+         FROM pregunta p
+         JOIN reporte_pregunta r ON r.pregunta_id = p.id AND r.estado = 'pendiente'
+         LEFT JOIN categoria c ON c.id = p.categoria_id
+         WHERE p.estado = 'activa'
+         GROUP BY p.id, p.texto, p.opcion_correcta, c.nombre
+         HAVING COUNT(r.id) >= 1
+         ORDER BY reportes DESC
+[21:40:05] [INFO] SELECT p.id, p.texto, p.opcion_correcta, c.nombre AS categoria,
+                COUNT(r.id) AS reportes,
+                GROUP_CONCAT(r.motivo SEPARATOR ' | ') AS motivos
+         FROM pregunta p
+         JOIN reporte_pregunta r ON r.pregunta_id = p.id AND r.estado = 'pendiente'
+         LEFT JOIN categoria c ON c.id = p.categoria_id
+         WHERE p.estado = 'activa'
+         GROUP BY p.id, p.texto, p.opcion_correcta, c.nombre
+         HAVING COUNT(r.id) >= 1
+         ORDER BY reportes DESC
+[21:40:20] [INFO] SELECT p.id, p.texto, p.opcion_correcta, c.nombre AS categoria,
+                COUNT(r.id) AS reportes,
+                GROUP_CONCAT(r.motivo SEPARATOR ' | ') AS motivos
+         FROM pregunta p
+         JOIN reporte_pregunta r ON r.pregunta_id = p.id AND r.estado = 'pendiente'
+         LEFT JOIN categoria c ON c.id = p.categoria_id
+         WHERE p.estado = 'activa'
+         GROUP BY p.id, p.texto, p.opcion_correcta, c.nombre
+         HAVING COUNT(r.id) >= 1
+         ORDER BY reportes DESC
+[21:40:33] [INFO] SELECT id, nombre FROM categoria ORDER BY nombre
+[21:40:33] [INFO] SELECT id, texto, estado FROM pregunta ORDER BY id DESC
+[21:40:33] [INFO] SELECT p.id, p.texto, p.opcion_correcta, c.nombre AS categoria,
+                COUNT(r.id) AS reportes,
+                GROUP_CONCAT(r.motivo SEPARATOR ' | ') AS motivos
+         FROM pregunta p
+         JOIN reporte_pregunta r ON r.pregunta_id = p.id AND r.estado = 'pendiente'
+         LEFT JOIN categoria c ON c.id = p.categoria_id
+         WHERE p.estado = 'activa'
+         GROUP BY p.id, p.texto, p.opcion_correcta, c.nombre
+         HAVING COUNT(r.id) >= 1
+         ORDER BY reportes DESC
+[21:40:49] [INFO] SELECT p.id, p.texto, p.opcion_correcta, c.nombre AS categoria,
+                COUNT(r.id) AS reportes,
+                GROUP_CONCAT(r.motivo SEPARATOR ' | ') AS motivos
+         FROM pregunta p
+         JOIN reporte_pregunta r ON r.pregunta_id = p.id AND r.estado = 'pendiente'
+         LEFT JOIN categoria c ON c.id = p.categoria_id
+         WHERE p.estado = 'activa'
+         GROUP BY p.id, p.texto, p.opcion_correcta, c.nombre
+         HAVING COUNT(r.id) >= 1
+         ORDER BY reportes DESC
+[21:41:04] [INFO] SELECT p.id, p.texto, p.opcion_correcta, c.nombre AS categoria,
+                COUNT(r.id) AS reportes,
+                GROUP_CONCAT(r.motivo SEPARATOR ' | ') AS motivos
+         FROM pregunta p
+         JOIN reporte_pregunta r ON r.pregunta_id = p.id AND r.estado = 'pendiente'
+         LEFT JOIN categoria c ON c.id = p.categoria_id
+         WHERE p.estado = 'activa'
+         GROUP BY p.id, p.texto, p.opcion_correcta, c.nombre
+         HAVING COUNT(r.id) >= 1
+         ORDER BY reportes DESC
+[21:41:19] [INFO] SELECT p.id, p.texto, p.opcion_correcta, c.nombre AS categoria,
+                COUNT(r.id) AS reportes,
+                GROUP_CONCAT(r.motivo SEPARATOR ' | ') AS motivos
+         FROM pregunta p
+         JOIN reporte_pregunta r ON r.pregunta_id = p.id AND r.estado = 'pendiente'
+         LEFT JOIN categoria c ON c.id = p.categoria_id
+         WHERE p.estado = 'activa'
+         GROUP BY p.id, p.texto, p.opcion_correcta, c.nombre
+         HAVING COUNT(r.id) >= 1
+         ORDER BY reportes DESC
+[21:41:34] [INFO] SELECT p.id, p.texto, p.opcion_correcta, c.nombre AS categoria,
+                COUNT(r.id) AS reportes,
+                GROUP_CONCAT(r.motivo SEPARATOR ' | ') AS motivos
+         FROM pregunta p
+         JOIN reporte_pregunta r ON r.pregunta_id = p.id AND r.estado = 'pendiente'
+         LEFT JOIN categoria c ON c.id = p.categoria_id
+         WHERE p.estado = 'activa'
+         GROUP BY p.id, p.texto, p.opcion_correcta, c.nombre
+         HAVING COUNT(r.id) >= 1
+         ORDER BY reportes DESC
+[21:41:48] [INFO] SELECT p.id, p.texto, p.opcion_correcta, c.nombre AS categoria,
+                COUNT(r.id) AS reportes,
+                GROUP_CONCAT(r.motivo SEPARATOR ' | ') AS motivos
+         FROM pregunta p
+         JOIN reporte_pregunta r ON r.pregunta_id = p.id AND r.estado = 'pendiente'
+         LEFT JOIN categoria c ON c.id = p.categoria_id
+         WHERE p.estado = 'activa'
+         GROUP BY p.id, p.texto, p.opcion_correcta, c.nombre
+         HAVING COUNT(r.id) >= 1
+         ORDER BY reportes DESC
+[21:41:49] [INFO] SELECT id, nombre FROM categoria ORDER BY nombre
+[21:41:49] [INFO] SELECT id, texto, estado FROM pregunta ORDER BY id DESC
+[21:41:49] [INFO] SELECT p.id, p.texto, p.opcion_correcta, c.nombre AS categoria,
+                COUNT(r.id) AS reportes,
+                GROUP_CONCAT(r.motivo SEPARATOR ' | ') AS motivos
+         FROM pregunta p
+         JOIN reporte_pregunta r ON r.pregunta_id = p.id AND r.estado = 'pendiente'
+         LEFT JOIN categoria c ON c.id = p.categoria_id
+         WHERE p.estado = 'activa'
+         GROUP BY p.id, p.texto, p.opcion_correcta, c.nombre
+         HAVING COUNT(r.id) >= 1
+         ORDER BY reportes DESC
+[21:41:54] [INFO] SELECT p.id, p.texto, p.opcion_1, p.opcion_2, p.opcion_3, p.opcion_correcta, p.estado,
+        p.fecha_creacion, p.categoria_id, c.nombre AS categoria, u.usuario AS creador
+         FROM pregunta p
+         LEFT JOIN categoria c ON c.id = p.categoria_id
+         LEFT JOIN usuario u ON u.id = p.creador_id
+         WHERE p.id = 21
+[21:41:54] [INFO] SELECT id, nombre FROM categoria ORDER BY nombre
+[21:41:56] [INFO] SELECT id, nombre FROM categoria ORDER BY nombre
+[21:41:56] [INFO] SELECT id, texto, estado FROM pregunta ORDER BY id DESC
+[21:41:56] [INFO] SELECT p.id, p.texto, p.opcion_correcta, c.nombre AS categoria,
+                COUNT(r.id) AS reportes,
+                GROUP_CONCAT(r.motivo SEPARATOR ' | ') AS motivos
+         FROM pregunta p
+         JOIN reporte_pregunta r ON r.pregunta_id = p.id AND r.estado = 'pendiente'
+         LEFT JOIN categoria c ON c.id = p.categoria_id
+         WHERE p.estado = 'activa'
+         GROUP BY p.id, p.texto, p.opcion_correcta, c.nombre
+         HAVING COUNT(r.id) >= 1
+         ORDER BY reportes DESC
+[21:42:12] [INFO] SELECT p.id, p.texto, p.opcion_correcta, c.nombre AS categoria,
+                COUNT(r.id) AS reportes,
+                GROUP_CONCAT(r.motivo SEPARATOR ' | ') AS motivos
+         FROM pregunta p
+         JOIN reporte_pregunta r ON r.pregunta_id = p.id AND r.estado = 'pendiente'
+         LEFT JOIN categoria c ON c.id = p.categoria_id
+         WHERE p.estado = 'activa'
+         GROUP BY p.id, p.texto, p.opcion_correcta, c.nombre
+         HAVING COUNT(r.id) >= 1
+         ORDER BY reportes DESC
+[21:42:27] [INFO] SELECT p.id, p.texto, p.opcion_correcta, c.nombre AS categoria,
+                COUNT(r.id) AS reportes,
+                GROUP_CONCAT(r.motivo SEPARATOR ' | ') AS motivos
+         FROM pregunta p
+         JOIN reporte_pregunta r ON r.pregunta_id = p.id AND r.estado = 'pendiente'
+         LEFT JOIN categoria c ON c.id = p.categoria_id
+         WHERE p.estado = 'activa'
+         GROUP BY p.id, p.texto, p.opcion_correcta, c.nombre
+         HAVING COUNT(r.id) >= 1
+         ORDER BY reportes DESC
+[21:42:40] [INFO] SELECT p.id, p.texto, p.opcion_1, p.opcion_2, p.opcion_3, p.opcion_correcta, p.estado,
+        p.fecha_creacion, p.categoria_id, c.nombre AS categoria, u.usuario AS creador
+         FROM pregunta p
+         LEFT JOIN categoria c ON c.id = p.categoria_id
+         LEFT JOIN usuario u ON u.id = p.creador_id
+         WHERE p.id = 21
+[21:42:40] [INFO] SELECT id, nombre FROM categoria ORDER BY nombre
+[21:42:50] [INFO] SELECT p.id, p.texto, p.opcion_1, p.opcion_2, p.opcion_3, p.opcion_correcta, p.estado,
+        p.fecha_creacion, p.categoria_id, c.nombre AS categoria, u.usuario AS creador
+         FROM pregunta p
+         LEFT JOIN categoria c ON c.id = p.categoria_id
+         LEFT JOIN usuario u ON u.id = p.creador_id
+         WHERE p.id = 21
+[21:42:50] [INFO] SELECT id, nombre FROM categoria ORDER BY nombre
+[21:42:57] [INFO] SELECT p.id, p.texto, p.opcion_1, p.opcion_2, p.opcion_3, p.opcion_correcta, p.estado,
+        p.fecha_creacion, p.categoria_id, c.nombre AS categoria, u.usuario AS creador
+         FROM pregunta p
+         LEFT JOIN categoria c ON c.id = p.categoria_id
+         LEFT JOIN usuario u ON u.id = p.creador_id
+         WHERE p.id = 21
+[21:42:57] [INFO] SELECT id, nombre FROM categoria ORDER BY nombre
+[21:43:06] [INFO] SELECT p.id, p.texto, p.opcion_1, p.opcion_2, p.opcion_3, p.opcion_correcta, p.estado,
+        p.fecha_creacion, p.categoria_id, c.nombre AS categoria, u.usuario AS creador
+         FROM pregunta p
+         LEFT JOIN categoria c ON c.id = p.categoria_id
+         LEFT JOIN usuario u ON u.id = p.creador_id
+         WHERE p.id = 21
+[21:43:06] [INFO] SELECT id, nombre FROM categoria ORDER BY nombre
+[21:43:10] [INFO] UPDATE pregunta
+         SET texto = ?, opcion_1 = ?, opcion_2 = ?, opcion_3 = ?, opcion_correcta = ?, categoria_id = ?
+         WHERE id = ?
+[21:43:11] [INFO] SELECT id, nombre FROM categoria ORDER BY nombre
+[21:43:11] [INFO] SELECT id, texto, estado FROM pregunta ORDER BY id DESC
+[21:43:11] [INFO] SELECT p.id, p.texto, p.opcion_correcta, c.nombre AS categoria,
+                COUNT(r.id) AS reportes,
+                GROUP_CONCAT(r.motivo SEPARATOR ' | ') AS motivos
+         FROM pregunta p
+         JOIN reporte_pregunta r ON r.pregunta_id = p.id AND r.estado = 'pendiente'
+         LEFT JOIN categoria c ON c.id = p.categoria_id
+         WHERE p.estado = 'activa'
+         GROUP BY p.id, p.texto, p.opcion_correcta, c.nombre
+         HAVING COUNT(r.id) >= 1
+         ORDER BY reportes DESC
+[21:43:13] [INFO] SELECT p.id, p.texto, p.opcion_1, p.opcion_2, p.opcion_3, p.opcion_correcta, p.estado,
+        p.fecha_creacion, p.categoria_id, c.nombre AS categoria, u.usuario AS creador
+         FROM pregunta p
+         LEFT JOIN categoria c ON c.id = p.categoria_id
+         LEFT JOIN usuario u ON u.id = p.creador_id
+         WHERE p.id = 21
+[21:43:13] [INFO] SELECT id, nombre FROM categoria ORDER BY nombre
+[21:43:18] [INFO] SELECT p.id, p.texto, p.opcion_1, p.opcion_2, p.opcion_3, p.opcion_correcta, p.estado,
+        p.fecha_creacion, p.categoria_id, c.nombre AS categoria, u.usuario AS creador
+         FROM pregunta p
+         LEFT JOIN categoria c ON c.id = p.categoria_id
+         LEFT JOIN usuario u ON u.id = p.creador_id
+         WHERE p.id = 21
+[21:43:18] [INFO] SELECT id, nombre FROM categoria ORDER BY nombre
+[21:45:45] [INFO] SELECT p.id, p.texto, p.opcion_1, p.opcion_2, p.opcion_3, p.opcion_correcta, p.estado,
+        p.fecha_creacion, p.categoria_id, c.nombre AS categoria, u.usuario AS creador
+         FROM pregunta p
+         LEFT JOIN categoria c ON c.id = p.categoria_id
+         LEFT JOIN usuario u ON u.id = p.creador_id
+         WHERE p.id = 21
+[21:45:45] [INFO] SELECT id, nombre FROM categoria ORDER BY nombre
+[21:45:53] [INFO] UPDATE pregunta
+         SET texto = ?, opcion_1 = ?, opcion_2 = ?, opcion_3 = ?, opcion_correcta = ?, categoria_id = ?
+         WHERE id = ?
+[21:45:53] [INFO] SELECT id, nombre FROM categoria ORDER BY nombre
+[21:45:53] [INFO] SELECT id, texto, estado FROM pregunta ORDER BY id DESC
+[21:45:53] [INFO] SELECT p.id, p.texto, p.opcion_correcta, c.nombre AS categoria,
+                COUNT(r.id) AS reportes,
+                GROUP_CONCAT(r.motivo SEPARATOR ' | ') AS motivos
+         FROM pregunta p
+         JOIN reporte_pregunta r ON r.pregunta_id = p.id AND r.estado = 'pendiente'
+         LEFT JOIN categoria c ON c.id = p.categoria_id
+         WHERE p.estado = 'activa'
+         GROUP BY p.id, p.texto, p.opcion_correcta, c.nombre
+         HAVING COUNT(r.id) >= 1
+         ORDER BY reportes DESC
+[21:45:55] [INFO] SELECT p.id, p.texto, p.opcion_1, p.opcion_2, p.opcion_3, p.opcion_correcta, p.estado,
+        p.fecha_creacion, p.categoria_id, c.nombre AS categoria, u.usuario AS creador
+         FROM pregunta p
+         LEFT JOIN categoria c ON c.id = p.categoria_id
+         LEFT JOIN usuario u ON u.id = p.creador_id
+         WHERE p.id = 21
+[21:45:55] [INFO] SELECT id, nombre FROM categoria ORDER BY nombre
+[21:55:12] [INFO] SELECT id, nombre FROM categoria ORDER BY nombre
+[21:55:12] [INFO] SELECT id, texto, estado FROM pregunta ORDER BY id DESC
+[21:55:12] [INFO] SELECT p.id, p.texto, p.opcion_correcta, c.nombre AS categoria,
+                COUNT(r.id) AS reportes,
+                GROUP_CONCAT(r.motivo SEPARATOR ' | ') AS motivos
+         FROM pregunta p
+         JOIN reporte_pregunta r ON r.pregunta_id = p.id AND r.estado = 'pendiente'
+         LEFT JOIN categoria c ON c.id = p.categoria_id
+         WHERE p.estado = 'activa'
+         GROUP BY p.id, p.texto, p.opcion_correcta, c.nombre
+         HAVING COUNT(r.id) >= 1
+         ORDER BY reportes DESC
+[21:55:14] [INFO] SELECT p.id, p.texto, p.opcion_1, p.opcion_2, p.opcion_3, p.opcion_correcta, p.estado,
+        p.fecha_creacion, p.categoria_id, c.nombre AS categoria, u.usuario AS creador
+         FROM pregunta p
+         LEFT JOIN categoria c ON c.id = p.categoria_id
+         LEFT JOIN usuario u ON u.id = p.creador_id
+         WHERE p.id = 21
+[21:55:14] [INFO] SELECT id, nombre FROM categoria ORDER BY nombre
+[21:55:24] [INFO] SELECT p.id, p.texto, p.opcion_1, p.opcion_2, p.opcion_3, p.opcion_correcta, p.estado,
+        p.fecha_creacion, p.categoria_id, c.nombre AS categoria, u.usuario AS creador
+         FROM pregunta p
+         LEFT JOIN categoria c ON c.id = p.categoria_id
+         LEFT JOIN usuario u ON u.id = p.creador_id
+         WHERE p.id = 21
+[21:55:24] [INFO] UPDATE pregunta
+         SET texto = ?, opcion_1 = ?, opcion_2 = ?, opcion_3 = ?, opcion_correcta = ?, categoria_id = ?
+         WHERE id = ?
+[21:55:24] [INFO] SELECT id, nombre FROM categoria ORDER BY nombre
+[21:55:24] [INFO] SELECT id, texto, estado FROM pregunta ORDER BY id DESC
+[21:55:24] [INFO] SELECT p.id, p.texto, p.opcion_correcta, c.nombre AS categoria,
+                COUNT(r.id) AS reportes,
+                GROUP_CONCAT(r.motivo SEPARATOR ' | ') AS motivos
+         FROM pregunta p
+         JOIN reporte_pregunta r ON r.pregunta_id = p.id AND r.estado = 'pendiente'
+         LEFT JOIN categoria c ON c.id = p.categoria_id
+         WHERE p.estado = 'activa'
+         GROUP BY p.id, p.texto, p.opcion_correcta, c.nombre
+         HAVING COUNT(r.id) >= 1
+         ORDER BY reportes DESC
+[21:55:25] [INFO] SELECT p.id, p.texto, p.opcion_1, p.opcion_2, p.opcion_3, p.opcion_correcta, p.estado,
+        p.fecha_creacion, p.categoria_id, c.nombre AS categoria, u.usuario AS creador
+         FROM pregunta p
+         LEFT JOIN categoria c ON c.id = p.categoria_id
+         LEFT JOIN usuario u ON u.id = p.creador_id
+         WHERE p.id = 21
+[21:55:25] [INFO] SELECT id, nombre FROM categoria ORDER BY nombre
+[21:55:30] [INFO] SELECT p.id, p.texto, p.opcion_1, p.opcion_2, p.opcion_3, p.opcion_correcta, p.estado,
+        p.fecha_creacion, p.categoria_id, c.nombre AS categoria, u.usuario AS creador
+         FROM pregunta p
+         LEFT JOIN categoria c ON c.id = p.categoria_id
+         LEFT JOIN usuario u ON u.id = p.creador_id
+         WHERE p.id = 21
+[21:55:30] [INFO] UPDATE pregunta
+         SET texto = ?, opcion_1 = ?, opcion_2 = ?, opcion_3 = ?, opcion_correcta = ?, categoria_id = ?
+         WHERE id = ?
+[21:55:30] [INFO] SELECT id, nombre FROM categoria ORDER BY nombre
+[21:55:30] [INFO] SELECT id, texto, estado FROM pregunta ORDER BY id DESC
+[21:55:30] [INFO] SELECT p.id, p.texto, p.opcion_correcta, c.nombre AS categoria,
+                COUNT(r.id) AS reportes,
+                GROUP_CONCAT(r.motivo SEPARATOR ' | ') AS motivos
+         FROM pregunta p
+         JOIN reporte_pregunta r ON r.pregunta_id = p.id AND r.estado = 'pendiente'
+         LEFT JOIN categoria c ON c.id = p.categoria_id
+         WHERE p.estado = 'activa'
+         GROUP BY p.id, p.texto, p.opcion_correcta, c.nombre
+         HAVING COUNT(r.id) >= 1
+         ORDER BY reportes DESC
+[21:55:33] [INFO] SELECT p.id, p.texto, p.opcion_1, p.opcion_2, p.opcion_3, p.opcion_correcta, p.estado,
+        p.fecha_creacion, p.categoria_id, c.nombre AS categoria, u.usuario AS creador
+         FROM pregunta p
+         LEFT JOIN categoria c ON c.id = p.categoria_id
+         LEFT JOIN usuario u ON u.id = p.creador_id
+         WHERE p.id = 21
+[21:55:33] [INFO] SELECT id, nombre FROM categoria ORDER BY nombre
+[21:55:37] [INFO] SELECT p.id, p.texto, p.opcion_1, p.opcion_2, p.opcion_3, p.opcion_correcta, p.estado,
+        p.fecha_creacion, p.categoria_id, c.nombre AS categoria, u.usuario AS creador
+         FROM pregunta p
+         LEFT JOIN categoria c ON c.id = p.categoria_id
+         LEFT JOIN usuario u ON u.id = p.creador_id
+         WHERE p.id = 21
+[21:55:37] [INFO] UPDATE pregunta
+         SET texto = ?, opcion_1 = ?, opcion_2 = ?, opcion_3 = ?, opcion_correcta = ?, categoria_id = ?
+         WHERE id = ?
+[21:55:37] [INFO] SELECT id, nombre FROM categoria ORDER BY nombre
+[21:55:37] [INFO] SELECT id, texto, estado FROM pregunta ORDER BY id DESC
+[21:55:37] [INFO] SELECT p.id, p.texto, p.opcion_correcta, c.nombre AS categoria,
+                COUNT(r.id) AS reportes,
+                GROUP_CONCAT(r.motivo SEPARATOR ' | ') AS motivos
+         FROM pregunta p
+         JOIN reporte_pregunta r ON r.pregunta_id = p.id AND r.estado = 'pendiente'
+         LEFT JOIN categoria c ON c.id = p.categoria_id
+         WHERE p.estado = 'activa'
+         GROUP BY p.id, p.texto, p.opcion_correcta, c.nombre
+         HAVING COUNT(r.id) >= 1
+         ORDER BY reportes DESC
+[21:55:39] [INFO] SELECT p.id, p.texto, p.opcion_1, p.opcion_2, p.opcion_3, p.opcion_correcta, p.estado,
+        p.fecha_creacion, p.categoria_id, c.nombre AS categoria, u.usuario AS creador
+         FROM pregunta p
+         LEFT JOIN categoria c ON c.id = p.categoria_id
+         LEFT JOIN usuario u ON u.id = p.creador_id
+         WHERE p.id = 21
+[21:55:39] [INFO] SELECT id, nombre FROM categoria ORDER BY nombre
+[21:55:52] [INFO] SELECT p.id, p.texto, p.opcion_1, p.opcion_2, p.opcion_3, p.opcion_correcta, p.estado,
+        p.fecha_creacion, p.categoria_id, c.nombre AS categoria, u.usuario AS creador
+         FROM pregunta p
+         LEFT JOIN categoria c ON c.id = p.categoria_id
+         LEFT JOIN usuario u ON u.id = p.creador_id
+         WHERE p.id = 21
+[21:55:52] [INFO] UPDATE pregunta
+         SET texto = ?, opcion_1 = ?, opcion_2 = ?, opcion_3 = ?, opcion_correcta = ?, categoria_id = ?
+         WHERE id = ?
+[21:55:52] [INFO] SELECT id, nombre FROM categoria ORDER BY nombre
+[21:55:52] [INFO] SELECT id, texto, estado FROM pregunta ORDER BY id DESC
+[21:55:52] [INFO] SELECT p.id, p.texto, p.opcion_correcta, c.nombre AS categoria,
+                COUNT(r.id) AS reportes,
+                GROUP_CONCAT(r.motivo SEPARATOR ' | ') AS motivos
+         FROM pregunta p
+         JOIN reporte_pregunta r ON r.pregunta_id = p.id AND r.estado = 'pendiente'
+         LEFT JOIN categoria c ON c.id = p.categoria_id
+         WHERE p.estado = 'activa'
+         GROUP BY p.id, p.texto, p.opcion_correcta, c.nombre
+         HAVING COUNT(r.id) >= 1
+         ORDER BY reportes DESC
+[21:55:53] [INFO] SELECT p.id, p.texto, p.opcion_1, p.opcion_2, p.opcion_3, p.opcion_correcta, p.estado,
+        p.fecha_creacion, p.categoria_id, c.nombre AS categoria, u.usuario AS creador
+         FROM pregunta p
+         LEFT JOIN categoria c ON c.id = p.categoria_id
+         LEFT JOIN usuario u ON u.id = p.creador_id
+         WHERE p.id = 21
+[21:55:53] [INFO] SELECT id, nombre FROM categoria ORDER BY nombre
+[21:56:34] [INFO] SELECT p.id, p.texto, p.opcion_1, p.opcion_2, p.opcion_3, p.opcion_correcta, p.estado,
+        p.fecha_creacion, p.categoria_id, c.nombre AS categoria, u.usuario AS creador
+         FROM pregunta p
+         LEFT JOIN categoria c ON c.id = p.categoria_id
+         LEFT JOIN usuario u ON u.id = p.creador_id
+         WHERE p.id = 21
+[21:56:34] [INFO] UPDATE pregunta
+         SET texto = ?, opcion_1 = ?, opcion_2 = ?, opcion_3 = ?, opcion_correcta = ?, categoria_id = ?
+         WHERE id = ?
+[21:56:34] [INFO] SELECT id, nombre FROM categoria ORDER BY nombre
+[21:56:34] [INFO] SELECT id, texto, estado FROM pregunta ORDER BY id DESC
+[21:56:34] [INFO] SELECT p.id, p.texto, p.opcion_correcta, c.nombre AS categoria,
+                COUNT(r.id) AS reportes,
+                GROUP_CONCAT(r.motivo SEPARATOR ' | ') AS motivos
+         FROM pregunta p
+         JOIN reporte_pregunta r ON r.pregunta_id = p.id AND r.estado = 'pendiente'
+         LEFT JOIN categoria c ON c.id = p.categoria_id
+         WHERE p.estado = 'activa'
+         GROUP BY p.id, p.texto, p.opcion_correcta, c.nombre
+         HAVING COUNT(r.id) >= 1
+         ORDER BY reportes DESC
+[21:56:35] [INFO] SELECT p.id, p.texto, p.opcion_1, p.opcion_2, p.opcion_3, p.opcion_correcta, p.estado,
+        p.fecha_creacion, p.categoria_id, c.nombre AS categoria, u.usuario AS creador
+         FROM pregunta p
+         LEFT JOIN categoria c ON c.id = p.categoria_id
+         LEFT JOIN usuario u ON u.id = p.creador_id
+         WHERE p.id = 21
+[21:56:35] [INFO] SELECT id, nombre FROM categoria ORDER BY nombre
