@@ -56,7 +56,8 @@ class JuegoController
         $_SESSION['pregunta_actual'] = $this->model->getPreguntaAleatoria(
             $categoria["nombre"],
             $usuarioId,
-            $_SESSION['ultima_pregunta'] ?? null
+            $_SESSION['ultima_pregunta'] ?? null,
+            $_SESSION ['puntos']??0
         );
         $_SESSION['ultima_pregunta'] = $_SESSION['pregunta_actual']["texto"] ?? null;
 
@@ -145,6 +146,9 @@ class JuegoController
             $_SESSION['perdida_pendiente'] = time();
         } else {
             $this->finalizarPartida();
+        }
+        if (isset($pregunta["id"])) {
+            $this->model->registrarRespuesta((int) $pregunta["id"], $acerto);
         }
 
         echo json_encode([

@@ -136,5 +136,7 @@ INSERT INTO pregunta (texto, opcion_1, opcion_2, opcion_3, opcion_correcta, cate
 ('¿Quién lleva el Anillo Único hasta Mordor?', 'Bilbo', 'Gandalf', 'Aragorn', 'Frodo', 6, 'activa'),
 ('¿De qué color es Pac-Man?', 'Rojo', 'Azul', 'Verde', 'Amarillo', 6, 'activa');
 
-
+ALTER TABLE pregunta
+ADD COLUMN IF NOT EXISTS veces_respondidas INT NOT EXISTS NULL DEFAULT 0,
+ADD COLUMN IF NOT EXISTS veces_correctasINT NOT EXISTS NULL DEFAULT 0;
 

@@ -69,36 +69,36 @@ class JuegoModel
             [$usuarioId, $preguntaId]
         );
     }
-
-    public function getPreguntaAleatoria($categoria, int $usuarioId, $excluirTexto = null)
+    public function getPreguntaAleatoria($categoria, $excluirTexto = null, $racha = 0)
     {
-        $filas = $this->getFilasNoVistas($categoria, $usuarioId);
-
-        // Respondió todas las de esta categoría: se reinicia solo esa categoría
-        if (empty($filas)) {
-            $this->reiniciarHistorialCategoria($categoria, $usuarioId);
-            $filas = $this->getFilasNoVistas($categoria, $usuarioId);
-        }
+        $cat = addslashes($categoria);
+        $filas = $this->database->queryAll(
+            "SELECT p.id, p.texto, p.opcion_1, p.opcion_2, p.opcion_3, p.opcion_correcta,
+                CASE WHEN p.veces_respondida < 5 THEN 1
+                     WHEN p.veces_correcta / p.veces_respondida >= 0.7 THEN 0
+                     WHEN p.veces_correcta / p.veces_respondida <= 0.3 THEN 2
+                     ELSE 1 END AS nivel
+         FROM pregunta p
+         JOIN categoria c ON c.id = p.categoria_id
+         WHERE p.estado = 'activa' AND c.nombre = '$cat'"
+        );
 
         $lista = [];
         foreach ($filas as $f) {
             $lista[] = [
-                "id"       => $f["id"],
+                "id"       => (int) $f["id"],
+                "nivel"    => (int) $f["nivel"],
                 "texto"    => $f["texto"],
-                "opciones" => [
-                    $f["opcion_1"],
-                    $f["opcion_2"],
-                    $f["opcion_3"],
-                    $f["opcion_correcta"]
-                ],
+                "opciones" => [$f["opcion_1"], $f["opcion_2"], $f["opcion_3"], $f["opcion_correcta"]],
                 "correcta" => 3,
             ];
         }
 
+        // evitar repetir la última pregunta (si hay otras)
         $disponibles = [];
-        foreach ($lista as $pregunta) {
-            if ($pregunta["texto"] !== $excluirTexto) {
-                $disponibles[] = $pregunta;
+        foreach ($lista as $p) {
+            if ($p["texto"] !== $excluirTexto) {
+                $disponibles[] = $p;
             }
         }
         if (empty($disponibles)) {
@@ -108,8 +108,36 @@ class JuegoModel
             return null;
         }
 
-        return $this->mezclarOpciones($disponibles[array_rand($disponibles)]);
+        // nivel objetivo según la racha: 0 = fácil, 1 = media, 2 = difícil
+        $objetivo = $racha >= 6 ? 2 : ($racha >= 3 ? 1 : 0);
+
+        // distancia mínima al nivel objetivo
+        $mejor = 99;
+        foreach ($disponibles as $p) {
+            $mejor = min($mejor, abs($p["nivel"] - $objetivo));
+        }
+
+        // quedarse con las preguntas más cercanas
+        $candidatas = [];
+        foreach ($disponibles as $p) {
+            if (abs($p["nivel"] - $objetivo) === $mejor) {
+                $candidatas[] = $p;
+            }
+        }
+
+        return $this->mezclarOpciones($candidatas[array_rand($candidatas)]);
     }
+
+public function registrarRespuesta(int $preguntaId, bool $acerto)
+{
+    return $this->database->executePrepared(
+        "UPDATE pregunta
+         SET veces_respondida = veces_respondida + 1,
+             veces_correcta = veces_correcta + ?
+         WHERE id = ?",
+        [$acerto ? 1 : 0, $preguntaId]
+    );
+}
 
     private function mezclarOpciones($pregunta)
     {
