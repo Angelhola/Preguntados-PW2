@@ -9,7 +9,13 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="public/css/arcade.css?v=2">
+    <script>
+        window.addEventListener('pageshow', function (e) {
+            if (e.persisted) { window.location.reload(); }
+        });
+    </script>
 </head>
 <body class="arcade">
 <div class="fondo-signos" id="fondo-signos"></div>
+
 

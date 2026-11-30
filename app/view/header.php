@@ -52,6 +52,11 @@
             color: var(--blanco);
         }
     </style>
+    <script>
+        window.addEventListener('pageshow', function (e) {
+            if (e.persisted) { window.location.reload(); }
+        });
+    </script>
 </head>
 <body>
 
