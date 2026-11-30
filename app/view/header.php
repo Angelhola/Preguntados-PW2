@@ -52,6 +52,7 @@
             color: var(--blanco);
         }
     </style>
+    <script>window.addEventListener('pageshow',function(e){var n=performance.getEntriesByType('navigation')[0];if(e.persisted||(n&&n.type==='back_forward')){window.location.reload();}});</script>
 </head>
 <body>
 

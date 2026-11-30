@@ -20,6 +20,7 @@ use app\model\EditorModel;
 use app\controller\SugerenciaController;
 use app\model\SugerenciaModel;
 
+
 require_once("helper/Autoloader.php");
 
 class Configuration
