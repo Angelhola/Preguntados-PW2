@@ -28,7 +28,7 @@ class LoginController
             Redirect::to('login/show?login_error=1');
         }
 
-        session_regenerate_id(true);
+
         $_SESSION['usuario_id'] = $usuario['id'];
         $_SESSION['usuario'] = $usuario['usuario'];
         $_SESSION['rol'] = $usuario['rol'] ?? 'jugador';
@@ -42,7 +42,6 @@ class LoginController
     }
     public function inicio()
     {
-        if (isset($_SESSION['usuario_id'])) { $this->cerrarSesion(); }
         $this->render->renderizaArcade("inicio", []);
     }
 
@@ -124,21 +123,12 @@ class LoginController
         $this->render->renderiza("home", $data);
     }
 
-    private function cerrarSesion()
-    {
-        $_SESSION = [];
-        if (ini_get('session.use_cookies')) {
-            $p = session_get_cookie_params();
-            setcookie(session_name(), '', time() - 42000, $p['path'], $p['domain'], $p['secure'], $p['httponly']);
-        }
-        if (session_status() === PHP_SESSION_ACTIVE) {
-            session_destroy();
-        }
-    }
+
 
     public function logout()
     {
-        $this->cerrarSesion();
+        $_SESSION = [];
+        session_destroy();
         Redirect::to('login/show');
     }
 
