@@ -30,7 +30,6 @@ class SugerenciaModel
         return (int)$f['total'];
     }
 
-    // Devuelve false si ya existe una pregunta con ese texto
     public function crear(int $usuarioId, string $texto, string $op1, string $op2, string $op3, string $correcta, int $categoriaId): bool
     {
         $filas = $this->database->executePrepared(

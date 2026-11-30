@@ -24,7 +24,6 @@ class EditorController{
         $pagina = max(1, min((int) Request::get('pagina', 1), $totalPaginas));
         $offset = ($pagina - 1) * self::PREGUNTAS_POR_PAGINA;
 
-        // Ventana de páginas: la actual ±2
         $paginas = [];
         for ($i = max(1, $pagina - 2); $i <= min($totalPaginas, $pagina + 2); $i++) {
             $paginas[] = ['numero' => $i, 'activa' => $i === $pagina];
@@ -57,7 +56,7 @@ class EditorController{
         $opcion_2 = Request::post('opcion_2');
         $opcion_3 = Request::post('opcion_3');
         $opcion_correcta = Request::post('opcion_correcta');
-        $creador_id = $_SESSION['usuario_id'] ?? 1; // ID del usuario actual
+        $creador_id = $_SESSION['usuario_id'] ?? 1;
         $categoria_id = (int) Request::post('categoria_id')?: null;
         $this->model->guardarPregunta($texto, $opcion_1, $opcion_2, $opcion_3, $opcion_correcta, $creador_id, $categoria_id);
 
@@ -180,7 +179,6 @@ class EditorController{
         $actual = $this->model->getPregunta($id);
         if ($actual === null) { Redirect::to('editor/panel'); return; }
 
-        // Si la nueva correcta coincide con otra opción, se intercambian
         $otras = [$op1, $op2, $op3];
         foreach ($otras as $i => $opcion) {
             if ($correcta !== '' && mb_strtolower($opcion) === mb_strtolower($correcta)) {
