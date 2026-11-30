@@ -154,6 +154,9 @@ class LoginController
 
         $config = parse_ini_file(__DIR__ . '/../../config/config.ini');
         $base = rtrim($config['base_url'] ?? '', '/');
+        $data["foto_perfil"] = !empty($usuarioData['foto_perfil'])
+            ? $base . "/public/img/perfiles/" . $usuarioData['foto_perfil']
+            : null;
         $data["urlPerfil"] = $base . "/login/publico?usuario=" . urlencode($nombreUsuario);
 
         $this->render->renderizaArcade("perfil", $data);
