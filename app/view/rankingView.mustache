@@ -20,7 +20,10 @@
                         <td>
                             <div class="ranking-jugador">
                                 {{#avatar}}
-                                    <img class="ranking-avatar" src="{{avatar}}" alt="">
+                                    <img class="ranking-avatar" src="{{avatar}}" alt="Foto de {{nombre}}">
+                                {{/avatar}}
+                                {{^avatar}}
+                                    <span class="ranking-avatar ranking-avatar-vacio">?</span>
                                 {{/avatar}}
                                 <span>{{nombre}}</span>
                             </div>

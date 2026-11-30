@@ -1171,3 +1171,14 @@ body {
     object-fit: cover;
     display: block;
 }
+.ranking-avatar-vacio {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #1a1a2e;
+    border: 2px solid #00f0ff;
+    color: #ffe600;
+    font-weight: bold;
+    font-size: 14px;
+    box-sizing: border-box;
+}
