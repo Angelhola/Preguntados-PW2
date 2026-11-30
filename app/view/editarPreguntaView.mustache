@@ -35,7 +35,6 @@
         const otras = Array.from(document.querySelectorAll(".campo-opcion"))
                 .map(function (i) { return i.value.trim().toLowerCase(); });
 
-        // Cambió y no coincide con ninguna opción existente: es un texto nuevo
         if (nueva !== original && !otras.includes(nueva)) {
             if (!confirm("La opción correcta ahora es: \"" + correcta.value + "\". ¿Es correcto?")) {
                 e.preventDefault();

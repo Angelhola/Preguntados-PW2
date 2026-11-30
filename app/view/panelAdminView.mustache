@@ -43,7 +43,7 @@
 
 <script>
     function cambiarPeriodo(valor) {
-        const url = new URL(window.location.href);   // conserva ruta y demás parámetros
+        const url = new URL(window.location.href);
         if (valor) {
             url.searchParams.set('periodo', valor);
         } else {
@@ -58,7 +58,6 @@
     <p>Período: <strong>{{periodo_texto}}</strong></p>
     <p class="solo-impresion">Emitido el {{fecha_impresion}}</p>
 
-    <!-- Métricas generales -->
     <table class="tabla-admin">
         <tr><th>Métrica</th><th>Total</th></tr>
         <tr><td>Jugadores Registrados</td><td>{{metricas.jugadores}}</td></tr>
@@ -68,7 +67,6 @@
         <tr><td>Usuarios Nuevos</td><td>{{metricas.usuarios_nuevos}}</td></tr>
     </table>
 
-    <!-- Por país -->
     <h2 class="subtitulo-arcade" style="margin-top: 20px;">Usuarios por País</h2>
     <div class="grafico-box no-imprimir"><canvas id="chPaises"></canvas></div>
     <table class="tabla-admin">
@@ -79,7 +77,6 @@
     </table>
     {{^por_pais}}<p class="sin-datos">Sin datos para este período.</p>{{/por_pais}}
 
-    <!-- Por genero -->
     <h2 class="subtitulo-arcade" style="margin-top: 20px;">Usuarios por género</h2>
     <div class="grafico-box no-imprimir"><canvas id="chSexos"></canvas></div>
     <table class="tabla-admin">
@@ -90,7 +87,6 @@
     </table>
     {{^por_sexo}}<p class="sin-datos">Sin datos para este período.</p>{{/por_sexo}}
 
-    <!-- Por grupo de edad -->
     <h2 class="subtitulo-arcade" style="margin-top: 20px;">Usuarios por Grupo de Edad</h2>
     <div class="grafico-box no-imprimir"><canvas id="chEdades"></canvas></div>
     <table class="tabla-admin">
@@ -101,7 +97,6 @@
     </table>
     {{^por_edad}}<p class="sin-datos">Sin datos para este período.</p>{{/por_edad}}
 
-    <!-- % correctas por usuario -->
     <h2 class="subtitulo-arcade" style="margin-top: 20px;">% de Respuestas Correctas por Usuario</h2>
     <div class="grafico-box grafico-ancho no-imprimir"><canvas id="chCorrectas"></canvas></div>
     <table class="tabla-admin">
@@ -120,9 +115,8 @@
     const COLORES = ['#00e5ff', '#ff4081', '#ffeb3b', '#76ff03', '#b388ff', '#ff9100'];
 
     function grafico(id, tipo, datos, labelKey, valueKey = 'cantidad', etiqueta = 'Cantidad') {
-        if (!datos.length) return; // sin datos: no dibujar
+        if (!datos.length) return;
 
-        // Configuración específica para gráficos de barras
         let options = {};
         if (tipo === 'bar') {
             options = {
@@ -131,7 +125,6 @@
                 scales: {
                     y: {
                         beginAtZero: true,
-                        // Si es el gráfico de correctas, limitamos el eje Y hasta 100
                         ...(id === 'chCorrectas' ? { max: 100 } : {}),
                         ticks: { color: '#ffffff' },
                         grid: { color: 'rgba(255, 255, 255, 0.1)' }
@@ -154,18 +147,17 @@
                 datasets: [{
                     label: etiqueta,
                     data: datos.map(d => Number(d[valueKey])),
-                    // Si es barra, usamos un solo color fijo (#00e5ff) o el primero; si es torta/dona, usamos todos los COLORES
                     backgroundColor: tipo === 'bar' ? '#00e5ff' : COLORES,
                     borderColor: tipo === 'bar' ? '#00e5ff' : '#000000',
                     borderWidth: tipo === 'bar' ? 1 : 2,
-                    maxBarThickness: 60 // Evita que una sola barra ocupe todo el ancho
+                    maxBarThickness: 60
                 }]
             },
             options: options
         });
     }
 
-    // Triple llave: Mustache no debe escapar el JSON
+
     grafico('chPaises',    'bar',      {{{json_paises}}},    'pais');
     grafico('chSexos',     'pie',      {{{json_sexos}}},     'genero');
     grafico('chEdades',    'doughnut', {{{json_edades}}},    'grupo');

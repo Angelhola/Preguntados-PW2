@@ -227,10 +227,8 @@
 
     function sonidoAlerta(segundosRestantes) {
         if (segundosRestantes > 3) {
-            // 5 y 4 segundos: un pitido firme
             beep(880, 0, 0.15, "square", 0.1);
         } else {
-            // 3, 2 y 1 segundos: sirena de dos tonos
             beep(1100, 0, 0.12, "square", 0.13);
             beep(1500, 0.14, 0.12, "square", 0.13);
             beep(1100, 0.28, 0.12, "square", 0.13);

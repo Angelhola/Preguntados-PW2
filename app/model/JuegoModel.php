@@ -78,9 +78,9 @@ class JuegoModel
             : "";
         $filas = $this->database->queryAll(
             "SELECT p.id, p.texto, p.opcion_1, p.opcion_2, p.opcion_3, p.opcion_correcta,
-                CASE WHEN p.veces_respondidas < 5 THEN 1
-                     WHEN p.veces_correctas / p.veces_respondidas >= 0.7 THEN 0
-                     WHEN p.veces_correctas / p.veces_respondidas <= 0.3 THEN 2
+                CASE WHEN p.veces_respondidas < 5 THEN 1 //media no hay muchos datos
+                     WHEN p.veces_correctas / p.veces_respondidas >= 0.7 THEN 0 //facil mucha gente acierta
+                     WHEN p.veces_correctas / p.veces_respondidas <= 0.3 THEN 2 //dificil poca gente acierta
                      ELSE 1 END AS nivel
          FROM pregunta p
          JOIN categoria c ON c.id = p.categoria_id

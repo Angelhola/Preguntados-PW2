@@ -5,17 +5,14 @@
     {{/error}}
     <form method="post" enctype="multipart/form-data" action="login/registrar">
 
-        <!-- NOMBRE COMPLETO -->
         <label for="nombreCompleto">NOMBRE COMPLETO</label>
         <input type="text" id="nombreCompleto" name="nombreCompleto" autocomplete="name">
         <div id="error-nombreCompleto" style="color: #ff4444; font-size: 12px; margin-top: 2px; display: none;"></div>
 
-        <!-- AÑO DE NACIMIENTO -->
         <label for="anioNacimiento">AÑO DE NACIMIENTO</label>
         <input type="number" id="anioNacimiento" name="anioNacimiento" min="1900" max="2026">
         <div id="error-anioNacimiento" style="color: #ff4444; font-size: 12px; margin-top: 2px; display: none;"></div>
 
-        <!-- GÉNERO -->
         <label for="genero">GÉNERO</label>
         <select id="genero" name="genero">
             <option value="" disabled selected>Seleccione una opcion</option>
@@ -26,17 +23,14 @@
         </select>
         <div id="error-genero" style="color: #ff4444; font-size: 12px; margin-top: 2px; display: none;"></div>
 
-        <!-- USUARIO -->
         <label for="usuario">USUARIO</label>
         <input type="text" name="usuario" id="usuario" autocomplete="off">
         <div id="error-usuario" style="color: #ff4444; font-size: 12px; margin-top: 2px; display: none;"></div>
 
-        <!-- EMAIL -->
         <label for="email">EMAIL</label>
         <input type="email" name="email" id="email" autocomplete="email">
         <div id="error-email" style="color: #ff4444; font-size: 12px; margin-top: 2px; display: none;"></div>
 
-        <!-- CIUDAD -->
         <label for="buscador">CIUDAD</label>
         <div style="position:relative">
             <input type="text" id="buscador" placeholder="Empezá a escribir..." autocomplete="off">
@@ -47,17 +41,14 @@
         <input type="hidden" name="region" id="region">
         <input type="hidden" name="pais" id="pais">
 
-        <!-- CONTRASEÑA -->
         <label for="password">CONTRASEÑA</label>
         <input type="password" name="password" id="password">
         <div id="error-password" style="color: #ff4444; font-size: 12px; margin-top: 2px; display: none;"></div>
 
-        <!-- REPETIR CONTRASEÑA -->
         <label for="passwordRepetida">REPETIR CONTRASEÑA</label>
         <input type="password" id="passwordRepetida" name="passwordRepetida">
         <div id="error-passwordRepetida" style="color: #ff4444; font-size: 12px; margin-top: 2px; display: none;"></div>
 
-        <!-- FOTO DE PERFIL -->
         <label for="fotoPerfil">FOTO DE PERFIL</label>
         <input type="file" id="fotoPerfil" name="fotoPerfil" accept="image/*">
 
@@ -66,12 +57,10 @@
     <a href="login/show" class="link-arcade">¿YA TENÉS CUENTA? INGRESÁ</a>
 </div>
 
-<script>// ==========================================
-// VALIDAR BUSCADOR DE CIUDAD (Con la misma lógica)
-// ==========================================
+<script>
 const buscador = document.getElementById('buscador');
 const lista = document.getElementById('sugerencias');
-const mensajeCiudad = document.getElementById('error-buscador'); // Asegurate de tener este ID en tu HTML o crealo como los otros errores
+const mensajeCiudad = document.getElementById('error-buscador');
 let espera;
 let ciudadSeleccionada = false;
 
@@ -145,7 +134,6 @@ buscador.addEventListener('input', () => {
     }, 400);
 });
 
-// El BLUR va AFUERA, exactamente igual que la estructura de tus otros campos
 buscador.addEventListener('blur', () => {
     setTimeout(() => {
         if (!ciudadSeleccionada && buscador.value.trim().length > 0) {
@@ -198,9 +186,6 @@ buscador.addEventListener('blur', () => {
             }
         }, 200);
     });
-    // ==========================================
-    // 3. VALIDAR AÑO DE NACIMIENTO (Sin futuros como 2029)
-    // ==========================================
     const inputAnio = document.getElementById('anioNacimiento');
     const errorAnio = document.getElementById('error-anioNacimiento');
     const anioActual = new Date().getFullYear();
@@ -225,9 +210,6 @@ buscador.addEventListener('blur', () => {
         }
     });
 
-    // ==========================================
-    // 4. VALIDAR CONTRASEÑAS COINCIDENTES
-    // ==========================================
     const pass = document.getElementById('password');
     const passRep = document.getElementById('passwordRepetida');
     const errorPassRep = document.getElementById('error-passwordRepetida');
@@ -278,9 +260,6 @@ buscador.addEventListener('blur', () => {
         }
     });
 
-    // ==========================================
-    // 6. CAMPOS OBLIGATORIOS (Nombre)
-    // ==========================================
     ['nombreCompleto'].forEach(id => {
         const input = document.getElementById(id);
         const errorDiv = document.getElementById(`error-${id}`);
@@ -305,9 +284,6 @@ buscador.addEventListener('blur', () => {
         }
     });
 
-    // ==========================================
-    // 7. SELECT DE GÉNERO
-    // ==========================================
     const selectGenero = document.getElementById('genero');
     const errorGenero = document.getElementById('error-genero');
 
