@@ -184,6 +184,12 @@ class LoginController
         ];
         $data["partidas"] = $this->model->contarPartidas($usuarioData['id']);
         $data["porcentaje_aciertos"] = $this->model->getPorcentajeAciertos((int) $usuarioData['id']);
+        $config = parse_ini_file(__DIR__ . '/../../config/config.ini');
+        $base = rtrim($config['base_url'] ?? '', '/');
+
+        $data["foto_perfil"] = !empty($usuarioData['foto_perfil'])
+            ? $base . "/public/img/perfiles/" . $usuarioData['foto_perfil']
+            : null;
         $this->render->renderizaArcade("perfilPublico", $data);
     }
     public function verificarDisponibilidad()
