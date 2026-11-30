@@ -69,9 +69,13 @@ class JuegoModel
             [$usuarioId, $preguntaId]
         );
     }
-    public function getPreguntaAleatoria($categoria, $excluirTexto = null, $racha = 0)
+    public function getPreguntaAleatoria($categoria, $excluirTexto = null, $racha = 0,$usuarioId = 0)
     {
         $cat = addslashes($categoria);
+        $usuarioId = (int) $usuarioId;
+        $noVistas = $usuarioId > 0
+            ? " AND p.id NOT IN (SELECT pregunta_id FROM pregunta_respondida WHERE usuario_id = $usuarioId)"
+            : "";
         $filas = $this->database->queryAll(
             "SELECT p.id, p.texto, p.opcion_1, p.opcion_2, p.opcion_3, p.opcion_correcta,
                 CASE WHEN p.veces_respondidas < 5 THEN 1
@@ -80,8 +84,21 @@ class JuegoModel
                      ELSE 1 END AS nivel
          FROM pregunta p
          JOIN categoria c ON c.id = p.categoria_id
-         WHERE p.estado = 'activa' AND c.nombre = '$cat'"
+         WHERE p.estado = 'activa' AND c.nombre = '$cat'. $noVistas"
         );
+        if (empty($filas) && $usuarioId > 0) {
+            $borradas = $this->database->executePrepared(
+                "DELETE FROM pregunta_respondida
+         WHERE usuario_id = ?
+           AND pregunta_id IN (SELECT p.id FROM pregunta p
+                               JOIN categoria c ON c.id = p.categoria_id
+                               WHERE c.nombre = ?)",
+                [$usuarioId, $categoria]
+            );
+            if ($borradas > 0) {
+                return $this->getPreguntaAleatoria($categoria, $excluirTexto, $racha, $usuarioId);
+            }
+        }
 
         $lista = [];
         foreach ($filas as $f) {

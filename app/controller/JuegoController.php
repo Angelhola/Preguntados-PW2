@@ -57,8 +57,12 @@ class JuegoController
             $categoria["nombre"],
             $usuarioId,
             $_SESSION['ultima_pregunta'] ?? null,
-            $_SESSION ['puntos']??0
+            $_SESSION ['puntos']??0,
+            $usuarioId
         );
+        if ($usuarioId > 0 && isset($_SESSION['pregunta_actual']["id"])) {
+            $this->model->marcarComoVista($usuarioId, (int) $_SESSION['pregunta_actual']["id"]);
+        }
         $_SESSION['ultima_pregunta'] = $_SESSION['pregunta_actual']["texto"] ?? null;
 
         if (!empty($_SESSION['pregunta_actual']["id"])) {
