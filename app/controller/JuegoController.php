@@ -55,7 +55,6 @@ class JuegoController
         $_SESSION['categoria_actual'] = $categoria["nombre"];
         $_SESSION['pregunta_actual'] = $this->model->getPreguntaAleatoria(
             $categoria["nombre"],
-            $usuarioId,
             $_SESSION['ultima_pregunta'] ?? null,
             $_SESSION ['puntos']??0,
             $usuarioId
@@ -65,9 +64,6 @@ class JuegoController
         }
         $_SESSION['ultima_pregunta'] = $_SESSION['pregunta_actual']["texto"] ?? null;
 
-        if (!empty($_SESSION['pregunta_actual']["id"])) {
-            $this->model->marcarComoVista($usuarioId, (int) $_SESSION['pregunta_actual']["id"]);
-        }
 
         $_SESSION['respondida'] = false;
         $_SESSION['pregunta_inicio'] = null;

@@ -84,7 +84,7 @@ class JuegoModel
                      ELSE 1 END AS nivel
          FROM pregunta p
          JOIN categoria c ON c.id = p.categoria_id
-         WHERE p.estado = 'activa' AND c.nombre = '$cat'. $noVistas"
+         WHERE p.estado = 'activa' AND c.nombre = '$cat'". $noVistas
         );
         if (empty($filas) && $usuarioId > 0) {
             $borradas = $this->database->executePrepared(
