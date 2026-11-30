@@ -1099,3 +1099,43 @@ body {
     font-size: 12px;
     margin: 10px 0 0;
 }
+.perfil-cabecera {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    width: 100%;
+    overflow: hidden;
+}
+
+.perfil-avatar {
+    width: 80px;
+    height: 80px;
+    min-width: 80px;
+    min-height: 80px;
+    flex-shrink: 0;
+    border: 3px solid #ffe600;
+    background-color: #1a1a2e;
+    box-sizing: border-box;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.perfil-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.perfil-cabecera > div:last-child {
+    min-width: 0;
+    flex: 1;
+}
+
+.perfil-cabecera h2,
+.perfil-ubicacion {
+    overflow-wrap: break-word;
+    word-break: break-word;
+}

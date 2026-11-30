@@ -148,7 +148,10 @@ class LoginController
         $data["region"] = $usuarioData['region'] ?? '';
         $data["ciudad"] = $usuarioData['ciudad'] ?? '';
         $data["pais"]   = $usuarioData['pais'] ?? '';
+        $usuarioId = (int) ($_SESSION['usuario_id'] ?? 0);
         $data["partidas"] = $this->model->contarPartidas($_SESSION['usuario_id']);
+        $data["porcentaje_aciertos"] = $this->model->getPorcentajeAciertos($usuarioId);
+
         $config = parse_ini_file(__DIR__ . '/../../config/config.ini');
         $base = rtrim($config['base_url'] ?? '', '/');
         $data["urlPerfil"] = $base . "/login/publico?usuario=" . urlencode($nombreUsuario);
@@ -177,7 +180,7 @@ class LoginController
             ],
         ];
         $data["partidas"] = $this->model->contarPartidas($usuarioData['id']);
-
+        $data["porcentaje_aciertos"] = $this->model->getPorcentajeAciertos((int) $usuarioData['id']);
         $this->render->renderizaArcade("perfilPublico", $data);
     }
     public function verificarDisponibilidad()

@@ -50,4 +50,25 @@ class LoginModel
         );
         return (int) ($fila['total'] ?? 0);
     }
+    public function getPorcentajeAciertos(int $usuarioId): float
+    {
+        $id = (int) $usuarioId;
+        $fila = $this->database->queryOne(
+            "SELECT
+            COUNT(rp.id) AS total_respuestas,
+            COALESCE(SUM(rp.es_correcta), 0) AS aciertos
+         FROM respuesta_partida rp
+         JOIN partida p ON p.id = rp.partida_id
+         WHERE p.usuario_id= $id"
+        );
+
+        $total = (int) ($fila['total_respuestas'] ?? 0);
+        $aciertos = (int) ($fila['aciertos'] ?? 0);
+
+        if ($total === 0) {
+            return 0;
+        }
+
+        return round(($aciertos / $total) * 100, 1);
+    }
 }
