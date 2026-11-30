@@ -1,6 +1,11 @@
 <div class="tarjeta-arcade perfil">
     <div class="perfil-cabecera">
-        <div class="perfil-avatar">?</div>
+        <div class="perfil-avatar">{{#foto_perfil}}
+            <img src="{{foto_perfil}}" alt="Foto de {{usuario}}">
+        {{/foto_perfil}}
+            {{^foto_perfil}}
+                ?
+            {{/foto_perfil}}</div>
         <div>
             <h2>{{usuario}}</h2>
             {{#region}}
